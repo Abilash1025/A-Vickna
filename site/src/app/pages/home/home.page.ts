@@ -97,12 +97,12 @@ export class HomePage implements AfterViewInit {
 
     const unregister = this.motion.registerPageEnhancer(() => {
       this.bindPageMotion();
-      AOS.refreshHard();
     });
     requestAnimationFrame(() => {
       this.bindPageMotion();
+      this.motion.bindVideoVisibility();
       ScrollTrigger.refresh();
-      AOS.refreshHard();
+      AOS.refresh();
     });
 
     this.destroyRef.onDestroy(() => {
@@ -133,22 +133,21 @@ export class HomePage implements AfterViewInit {
   private initAos(): void {
     if (this.motion.prefersReducedMotion) return;
     AOS.init({
-      duration: 750,
+      duration: 600,
       easing: 'ease-out-cubic',
       once: true,
-      offset: 48,
-      disable: false,
+      offset: 40,
+      // Avoid continuous scroll listeners fighting the wheel.
+      disableMutationObserver: true,
+      throttleDelay: 99,
+      debounceDelay: 50,
     });
   }
 
   private muteAllVideos(): void {
+    // Mute only — play/pause is handled by MotionService visibility observer.
     this.motion.enforceSilentVideos();
-    this.host.nativeElement.querySelectorAll('video').forEach((video: HTMLVideoElement) => {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.volume = 0;
-      void video.play().catch(() => undefined);
-    });
+    this.motion.bindVideoVisibility();
   }
 
   private animateHeroOnce(): void {
@@ -211,13 +210,17 @@ export class HomePage implements AfterViewInit {
 
     this.typingObserver = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) start();
+        const visible = entries.some((e) => e.isIntersecting);
+        if (visible) {
+          start();
+        } else {
+          // Stop the loop off-screen so Angular CD does not fight scroll.
+          this.pauseCodeTyping();
+        }
       },
-      { threshold: 0.05, rootMargin: '120px 0px' }
+      { threshold: 0.05, rootMargin: '80px 0px' }
     );
     this.typingObserver.observe(pre);
-
-    this.typingTimer = setTimeout(start, 400);
   }
 
   private resolveCodePre(): HTMLPreElement | null {
@@ -292,11 +295,16 @@ export class HomePage implements AfterViewInit {
     return html;
   }
 
-  private stopCodeTyping(): void {
+  private pauseCodeTyping(): void {
     if (this.typingTimer) {
       clearTimeout(this.typingTimer);
       this.typingTimer = null;
     }
+    this.typingActive = false;
+  }
+
+  private stopCodeTyping(): void {
+    this.pauseCodeTyping();
     this.typingObserver?.disconnect();
     this.typingObserver = null;
   }
@@ -305,46 +313,6 @@ export class HomePage implements AfterViewInit {
     ScrollTrigger.getAll()
       .filter((t) => String(t.vars.id || '').startsWith('vk-'))
       .forEach((t) => t.kill());
-
-    if (this.motion.prefersReducedMotion) return;
-
-    const visual = this.heroVisual()?.nativeElement;
-    if (visual) {
-      gsap.to(visual, {
-        yPercent: -6,
-        ease: 'none',
-        scrollTrigger: {
-          id: 'vk-hero-parallax',
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.8,
-        },
-      });
-    }
-
-    const cases = Array.from(
-      (this.host.nativeElement as HTMLElement).querySelectorAll('.pcase')
-    ) as HTMLElement[];
-
-    cases.forEach((el, i) => {
-      const frames = el.querySelector('.pcase__frames') as HTMLElement | null;
-      if (!frames) return;
-      gsap.fromTo(
-        frames,
-        { y: 20 },
-        {
-          y: -8,
-          ease: 'none',
-          scrollTrigger: {
-            id: `vk-pcase-${i}`,
-            trigger: el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.9,
-          },
-        }
-      );
-    });
+    // No scrub/parallax — keeps wheel scroll 1:1 with the page.
   }
 }

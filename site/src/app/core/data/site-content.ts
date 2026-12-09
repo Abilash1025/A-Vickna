@@ -33,11 +33,18 @@ export const ABOUT = {
     companyMark: '/brand/logos/a-vickna.jpg',
   },
   leadOpen:
-    'A-Vickna is an independent software company — not a freelancing dump of side experiments. One craft bar covers discovery, design, engineering, deploy, and care.',
+    'Independent software company — private-first products and brand-true client systems from one desk in Negombo. Brief to ship stays under one craft bar.',
   lead: [
-    'Own products are exclusive A-Vickna builds: Kindred, BoreBro, FlowPart, QRPIC, and ToolArc — private-first tools and experiences conceived, designed, and shipped by the company.',
-    'Client work is selected brand-true delivery for real businesses — printing, fitness, publishing, and more — with the same Angular-led stack and production standard as the product line.',
+    'Kindred, BoreBro, FlowPart, QRPIC, ToolArc — exclusive A-Vickna builds.',
+    'Brand-true systems for printing, fitness, and publishing.',
   ],
+  aboutMe: {
+    label: 'About me',
+    text:
+      'Founder, engineer, and product builder behind A-Vickna. Ships five exclusive products and selected client systems — NS Print Mart, ZidFit, and Script Art House — with the same care from sketch to live.',
+    cta: 'View my portfolio',
+    href: '#clients',
+  },
   company: {
     title: 'What this company is for',
     paragraphs: [

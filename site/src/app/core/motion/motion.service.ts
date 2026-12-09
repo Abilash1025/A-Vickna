@@ -5,7 +5,6 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 @Injectable({ providedIn: 'root' })
 export class MotionService {
@@ -14,12 +13,12 @@ export class MotionService {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
-  private lenis: Lenis | null = null;
-  private tickerFn: ((time: number) => void) | null = null;
   private reduced = false;
   private magnetCleanups: Array<() => void> = [];
   private pageEnhancers: Array<() => void> = [];
   private videoObserver: MutationObserver | null = null;
+  private videoViewObserver: IntersectionObserver | null = null;
+  private silenceTimer: ReturnType<typeof setTimeout> | null = null;
   private anchorClickHandler: ((e: MouseEvent) => void) | null = null;
 
   init(): void {
@@ -27,16 +26,10 @@ export class MotionService {
 
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     gsap.registerPlugin(ScrollTrigger);
+    // Native scroll only — Lenis smooth-wheel was causing the sticky hitch.
     this.enforceSilentVideos();
+    this.bindVideoVisibility();
     this.bindAnchorScroll();
-
-    if (!this.reduced) {
-      this.lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-      this.tickerFn = (time: number) => this.lenis?.raf(time * 1000);
-      gsap.ticker.add(this.tickerFn);
-      gsap.ticker.lagSmoothing(0);
-      this.lenis.on('scroll', ScrollTrigger.update);
-    }
 
     this.router.events
       .pipe(
@@ -49,7 +42,7 @@ export class MotionService {
     queueMicrotask(() => this.refreshPageMotion());
   }
 
-  /** Smooth-scroll to a section id (works with Lenis). */
+  /** Scroll to a section id (native — no Lenis lag). */
   scrollToId(id: string): void {
     if (!isPlatformBrowser(this.platformId)) return;
     const el = this.document.getElementById(id);
@@ -57,13 +50,8 @@ export class MotionService {
 
     const nav = this.document.querySelector('.top') as HTMLElement | null;
     const offset = -((nav?.offsetHeight ?? 76) + 12);
-
-    if (this.lenis) {
-      this.lenis.scrollTo(el, { offset, duration: 1.15 });
-    } else {
-      const top = el.getBoundingClientRect().top + window.scrollY + offset;
-      window.scrollTo({ top, behavior: this.reduced ? 'auto' : 'smooth' });
-    }
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top, behavior: this.reduced ? 'auto' : 'smooth' });
   }
 
   private bindAnchorScroll(): void {
@@ -104,24 +92,80 @@ export class MotionService {
       video.removeAttribute('controls');
     };
 
-    const silenceAll = () => {
-      this.document.querySelectorAll('video').forEach((node) => {
-        const video = node as HTMLVideoElement;
-        silence(video);
-        if (!video.dataset['vkSilent']) {
-          video.dataset['vkSilent'] = '1';
-          video.addEventListener('volumechange', () => silence(video));
-          video.addEventListener('play', () => silence(video));
-        }
-      });
+    const wire = (video: HTMLVideoElement) => {
+      silence(video);
+      if (video.dataset['vkSilent']) return;
+      video.dataset['vkSilent'] = '1';
+      video.addEventListener('volumechange', () => silence(video));
+      video.addEventListener('play', () => silence(video));
+      this.observeVideo(video);
     };
 
-    silenceAll();
+    this.document.querySelectorAll('video').forEach((node) => wire(node as HTMLVideoElement));
 
     if (!this.videoObserver && this.document.body) {
-      this.videoObserver = new MutationObserver(() => silenceAll());
+      // Only react to added <video> nodes — typing/AOS DOM churn must not re-scan the page.
+      this.videoObserver = new MutationObserver((records) => {
+        let found = false;
+        for (const record of records) {
+          record.addedNodes.forEach((node) => {
+            if (node instanceof HTMLVideoElement) {
+              wire(node);
+              found = true;
+            } else if (node instanceof HTMLElement) {
+              node.querySelectorAll?.('video').forEach((v) => {
+                wire(v as HTMLVideoElement);
+                found = true;
+              });
+            }
+          });
+        }
+        if (found) {
+          if (this.silenceTimer) clearTimeout(this.silenceTimer);
+          this.silenceTimer = setTimeout(() => this.bindVideoVisibility(), 60);
+        }
+      });
       this.videoObserver.observe(this.document.body, { childList: true, subtree: true });
     }
+  }
+
+  /** Play videos only while roughly on-screen — all-at-once autoplay stalls scroll. */
+  bindVideoVisibility(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
+    if (!this.videoViewObserver) {
+      this.videoViewObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const video = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting && entry.intersectionRatio > 0.08) {
+              video.muted = true;
+              if (video.readyState < 2 && video.dataset['vkLoaded'] !== '1') {
+                video.dataset['vkLoaded'] = '1';
+                video.preload = 'auto';
+                video.load();
+              }
+              void video.play().catch(() => undefined);
+            } else if (!video.paused) {
+              video.pause();
+            }
+          }
+        },
+        { root: null, rootMargin: '160px 0px', threshold: [0, 0.08, 0.25] }
+      );
+    }
+
+    this.document.querySelectorAll('video').forEach((node) => this.observeVideo(node as HTMLVideoElement));
+  }
+
+  private observeVideo(video: HTMLVideoElement): void {
+    if (!this.videoViewObserver || video.dataset['vkView'] === '1') return;
+    video.dataset['vkView'] = '1';
+    // Avoid decoding every reel up-front; load when near viewport.
+    if (!video.hasAttribute('preload') || video.getAttribute('preload') === 'auto') {
+      video.preload = 'metadata';
+    }
+    this.videoViewObserver.observe(video);
   }
 
   /** Register page-specific GSAP/Swiper enhancers re-run after each motion refresh. */
@@ -141,6 +185,7 @@ export class MotionService {
     ScrollTrigger.getAll().forEach((t) => t.kill());
     this.clearMagnets();
     this.enforceSilentVideos();
+    this.bindVideoVisibility();
     this.revealPage();
     this.bindMagnets();
     this.marquee();
@@ -151,7 +196,8 @@ export class MotionService {
         /* ignore enhancer errors */
       }
     });
-    ScrollTrigger.refresh();
+    // Defer refresh so layout/images settle — immediate refresh mid-frame feels like a hitch.
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 
   revealPage(): void {
@@ -236,12 +282,12 @@ export class MotionService {
       this.document.removeEventListener('click', this.anchorClickHandler);
       this.anchorClickHandler = null;
     }
+    if (this.silenceTimer) clearTimeout(this.silenceTimer);
+    this.silenceTimer = null;
     this.videoObserver?.disconnect();
     this.videoObserver = null;
-    if (this.tickerFn) gsap.ticker.remove(this.tickerFn);
-    this.lenis?.destroy();
+    this.videoViewObserver?.disconnect();
+    this.videoViewObserver = null;
     ScrollTrigger.getAll().forEach((t) => t.kill());
-    this.lenis = null;
-    this.tickerFn = null;
   }
 }

@@ -13,19 +13,18 @@
 
       <p class="hero__desc">
         A software company by Vickna (Ravichandran Abilash) — exclusive private-first products and
-        brand-true client systems with Angular, NestJS, Laravel, Node.js, and robotics-aware work.
+        brand-true client systems. About the company, the work, and the person behind it.
       </p>
 
       <div class="hero__actions">
-        <a class="vk-btn vk-btn--primary" href="#products" data-magnetic>View products</a>
-        <a class="vk-btn vk-btn--ghost" href="#contact" data-magnetic>Start a project</a>
+        <a class="vk-btn vk-btn--primary" href="#about" data-magnetic>About me</a>
+        <a class="vk-btn vk-btn--ghost" href="#clients" data-magnetic>See my work</a>
       </div>
     </div>
 
     <div class="hero__visual" #heroVisual>
       <video
         class="hero__video"
-        autoplay
         muted
         loop
         playsinline
@@ -60,38 +59,34 @@
             <img [src]="about.founder.portrait" width="120" height="120" alt="Abilash" />
           </span>
         </div>
+
         <div class="about-card__intro">
-          <div class="about-card__copy">
-            <article class="about-card__block about-card__block--company">
-              <p class="about-card__block-label">Company</p>
-              <p>
-                Founded by <strong>{{ about.founder.name }}</strong> ({{ about.founder.aka }}) ·
-                {{ about.founder.base }}. {{ about.leadOpen }}
-              </p>
+          <div class="about-card__entries">
+            <article class="about-card__entry">
+              <span class="about-card__index" aria-hidden="true">01</span>
+              <div class="about-card__entry-body">
+                <p class="about-card__block-label">Company</p>
+                <p class="about-card__line">
+                  Founded by <strong>{{ about.founder.name }}</strong> ({{ about.founder.aka }}) ·
+                  {{ about.founder.base }}. {{ about.leadOpen }}
+                </p>
+              </div>
             </article>
-            <article class="about-card__block about-card__block--products">
-              <p class="about-card__block-label">Own products</p>
-              <p>{{ about.lead[0] }}</p>
-            </article>
-            <article class="about-card__block about-card__block--clients">
-              <p class="about-card__block-label">Client work</p>
-              <p>{{ about.lead[1] }}</p>
+
+            <article class="about-card__entry about-card__entry--me">
+              <span class="about-card__index" aria-hidden="true">02</span>
+              <div class="about-card__entry-body">
+                <p class="about-card__block-label">{{ about.aboutMe.label }}</p>
+                <p class="about-card__line">{{ about.aboutMe.text }}</p>
+              </div>
             </article>
           </div>
-        </div>
 
-        <div class="about-card__clients">
-          <p class="about-card__clients-label">Client work</p>
-          <div class="about-card__clients-grid">
-            @for (c of clients; track c.slug) {
-              <a class="about-card__client" [href]="'#client-' + c.slug">
-                <img [src]="c.image" width="48" height="36" [alt]="" />
-                <div>
-                  <strong>{{ c.name }}</strong>
-                  <span>{{ c.kind }}</span>
-                </div>
-              </a>
-            }
+          <div class="about-card__foot">
+            <a class="vk-btn vk-btn--primary about-card__folio-btn" [href]="about.aboutMe.href" data-magnetic>
+              {{ about.aboutMe.cta }}
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>
@@ -305,7 +300,7 @@
           [class.reel-card--arch]="r.crop === 'arch'"
         >
           <div class="reel-card__media">
-            <video autoplay muted loop playsinline preload="metadata" [poster]="r.poster">
+            <video muted loop playsinline preload="none" [poster]="r.poster">
               <source [src]="r.src" type="video/mp4" />
             </video>
           </div>
