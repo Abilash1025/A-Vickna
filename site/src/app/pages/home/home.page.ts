@@ -72,6 +72,10 @@ export class HomePage implements AfterViewInit {
     return `mailto:${this.contact.email}?subject=${encodeURIComponent('A-Vickna project inquiry')}`;
   }
 
+  whatsappLink(): string {
+    return `https://wa.me/${this.contact.whatsapp}`;
+  }
+
   private muteAllVideos(): void {
     this.motion.enforceSilentVideos();
     this.host.nativeElement.querySelectorAll('video').forEach((video: HTMLVideoElement) => {

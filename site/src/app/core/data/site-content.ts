@@ -19,16 +19,49 @@ export const TECH_MARQUEE = [
 
 export const ABOUT = {
   eyebrow: 'A-Vickna · Software company',
-  title: 'We build private-first products and brand-true client software.',
+  title: 'Company craft',
+  titleAccent: 'that ships',
+  sub: 'Private-first products and brand-true client software — scoped, built, and delivered under one company bar.',
   body: [
     'A-Vickna is a software company run by Vickna (Ravichandran Abilash) — shipping Angular products and full-stack client systems with NestJS, Laravel, Node.js, Firebase, and SQL/NoSQL.',
     'By day: production engineering at Omni-Health, including robotics with URScript & ROS. By choice: A-Vickna products and select client builds that meet the same craft bar.',
+  ],
+  panelBadge: 'Independent company delivery',
+  panelTitleBefore: 'From brief to production — ',
+  panelTitleAccent: 'company-built',
+  panelBody:
+    'We take product and client ideas from concept to production — Angular front-ends, NestJS & Laravel APIs, and Firebase, MySQL & NoSQL backends, scoped, built, and shipped as A-Vickna.',
+  stats: [
+    { value: '5 products', label: 'Kindred · BoreBro · more' },
+    { value: 'End-to-end', label: 'Discovery → deploy' },
+    { value: 'Web + APIs', label: 'Full-stack builds' },
+    { value: '20+', label: 'Projects delivered' },
+    { value: 'Remote', label: 'Async collaboration' },
+    { value: 'Robotics', label: 'URScript · ROS' },
   ],
   meta: [
     { label: 'Company', value: 'A-Vickna' },
     { label: 'Founder', value: 'Vickna · Abilash' },
     { label: 'Base', value: 'Negombo, Sri Lanka' },
     { label: 'Focus', value: 'Products + client software' },
+  ],
+  pillars: [
+    {
+      title: 'Web Applications',
+      text: 'Responsive, fast front-ends with Angular and modern TypeScript stacks.',
+    },
+    {
+      title: 'APIs & Backends',
+      text: 'NestJS, Laravel, and Node.js services with auth, validation, and real-time features.',
+    },
+    {
+      title: 'Databases & Cloud',
+      text: 'Firebase, MySQL, MongoDB, and SQL/NoSQL — structured for performance and growth.',
+    },
+    {
+      title: 'Deploy & Support',
+      text: 'Launch to production, handover docs, and ongoing fixes so products stay healthy.',
+    },
   ],
   how: [
     {
@@ -53,6 +86,7 @@ export const ABOUT = {
 export const CLIENTS = [
   {
     name: 'NS Print Mart',
+    outcome: 'A press-true company site for Colombo printing.',
     kind: 'Client · Colombo · Printing',
     blurb:
       'Premium printing company site — brand-first hero, press metaphor, finishes, quote flow. Angular + GSAP + Three production craft.',
@@ -62,6 +96,7 @@ export const CLIENTS = [
   },
   {
     name: 'ZidFit',
+    outcome: 'A live trainer platform for a Dubai fitness brand.',
     kind: 'Client · Dubai · Fitness',
     blurb:
       'Gym trainer platform with programs, trainer profiles, and booking flows for a Dubai fitness brand. Live at zidfit.com.',
@@ -71,6 +106,7 @@ export const CLIENTS = [
   },
   {
     name: 'Script Art House',
+    outcome: 'Author services, live from draft to shelf.',
     kind: 'Client · Publishing',
     blurb:
       'Author services from draft to shelf — KDP, Ingram, cover, interior, discovery. Angular + Firebase. Live at scriptarthouse.com.',
@@ -80,26 +116,40 @@ export const CLIENTS = [
   },
 ];
 
+/** Workshop story order: plan → think → build → polish → night grind → ship */
 export const WORKSHOP_REELS = [
   {
-    src: '/media/hero-loop.mp4',
-    poster: '/media/hero-still.jpg',
-    caption: 'Late desk · shipping mode',
-  },
-  {
-    src: '/media/robot-loop.mp4',
-    poster: '/media/robot-still.jpg',
-    caption: 'Robot on the bench · URScript / ROS',
-  },
-  {
     src: '/media/sketch-loop.mp4',
-    poster: '/media/projects-still.jpg',
+    poster: '/media/sketch-still.jpg',
     caption: 'Architecture before code',
+    crop: 'arch' as const,
   },
   {
-    src: '/media/smile-loop.mp4',
-    poster: '/media/hero-still.jpg',
-    caption: 'Leisure studio · still serious',
+    src: '/media/think-loop.mp4',
+    poster: '/media/think-still.jpg',
+    caption: 'Whiteboard · think it through',
+    crop: 'letterbox' as const,
+  },
+  {
+    src: '/media/hero-loop.mp4',
+    poster: '/media/coding-vickna-still.jpg',
+    caption: 'Coding desk · deep focus',
+  },
+  {
+    src: '/media/product-ui-loop.mp4',
+    poster: '/media/product-ui-still.jpg',
+    caption: 'Product UI · last polish',
+  },
+  {
+    src: '/media/coffee-loop.mp4',
+    poster: '/media/tea-still.jpg',
+    caption: 'Late desk · shipping mode',
+    crop: 'zoom' as const,
+  },
+  {
+    src: '/media/deploy-loop.mp4',
+    poster: '/media/deploy-still.jpg',
+    caption: 'Deploy · production live',
   },
 ];
 

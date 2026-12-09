@@ -12,9 +12,11 @@ main {
   position: sticky;
   top: 0;
   z-index: 40;
-  backdrop-filter: blur(16px);
-  background: color-mix(in srgb, var(--vk-paper) 78%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--vk-line) 75%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  background: color-mix(in srgb, var(--vk-white) 82%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--vk-line) 80%, transparent);
+  box-shadow: var(--vk-shadow-xs);
 }
 
 .top__inner {
@@ -34,12 +36,14 @@ main {
   font-size: 1.1rem;
 }
 
-.brand img {
+.brand .vk-mark {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  object-fit: cover;
-  box-shadow: var(--vk-stamp-shadow);
+}
+
+.brand .vk-mark img {
+  width: 36px;
+  height: 36px;
 }
 
 .nav {
@@ -57,12 +61,14 @@ main {
   font-size: 0.92rem;
   transition:
     background 180ms var(--vk-ease),
-    color 180ms var(--vk-ease);
+    color 180ms var(--vk-ease),
+    box-shadow 180ms var(--vk-ease);
 }
 
 .nav a:hover {
   color: var(--vk-ink);
-  background: var(--vk-accent-soft);
+  background: var(--vk-soft);
+  box-shadow: var(--vk-shadow-xs);
 }
 
 .top__cta {
@@ -74,7 +80,7 @@ main {
 .foot {
   border-top: 1px solid var(--vk-line);
   padding: 2.4rem 0 3rem;
-  background: color-mix(in srgb, var(--vk-paper-deep) 80%, transparent);
+  background: var(--vk-paper-deep);
 }
 
 .foot__inner {
@@ -92,12 +98,14 @@ main {
   max-width: 36rem;
 }
 
-.foot__brand img {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  object-fit: cover;
-  box-shadow: var(--vk-stamp-shadow);
+.foot__brand .vk-mark {
+  width: 56px;
+  height: 56px;
+}
+
+.foot__brand .vk-mark img {
+  width: 48px;
+  height: 48px;
 }
 
 .foot__brand strong {
@@ -115,8 +123,32 @@ main {
 }
 
 @media (max-width: 900px) {
+  .top__inner {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: 0.65rem 0 0.75rem;
+    gap: 0.55rem 0.85rem;
+  }
+
   .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 0.15rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+  }
+
+  .nav::-webkit-scrollbar {
     display: none;
+  }
+
+  .nav a {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
   }
 
   .top__cta {

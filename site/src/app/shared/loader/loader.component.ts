@@ -6,8 +6,8 @@ import { gsap } from 'gsap';
   standalone: true,
   template: `
     <div class="loader" [class.is-done]="done" aria-hidden="true">
-      <div class="loader__stamp" #stamp>
-        <img src="/brand/logos/a-vickna.jpg" width="96" height="96" alt="" />
+      <div class="loader__plate" #stamp>
+        <img src="/brand/logos/a-vickna.jpg" width="88" height="88" alt="" />
       </div>
       <p class="loader__name" #name>A-Vickna</p>
       <p class="loader__sub" #sub>Pressing the workshop open…</p>
@@ -21,10 +21,11 @@ import { gsap } from 'gsap';
       display: grid;
       place-content: center;
       justify-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, #1a3d34 0%, #0c1210 55%, #070a09 100%);
-      color: #f4f0ea;
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(47, 93, 80, 0.08), transparent 55%),
+        #ffffff;
+      color: var(--vk-ink, #0c1612);
       transition:
         opacity 0.7s var(--vk-ease, cubic-bezier(0.22, 1, 0.36, 1)),
         visibility 0.7s;
@@ -34,16 +35,17 @@ import { gsap } from 'gsap';
       visibility: hidden;
       pointer-events: none;
     }
-    .loader__stamp {
-      width: 96px;
-      height: 96px;
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    .loader__plate {
+      padding: 0.55rem;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid var(--vk-line, #e2e8e5);
+      box-shadow: var(--vk-elev-2, 0 12px 40px rgba(12, 22, 18, 0.08));
     }
-    .loader__stamp img {
-      width: 100%;
-      height: 100%;
+    .loader__plate img {
+      width: 88px;
+      height: 88px;
+      border-radius: 16px;
       object-fit: cover;
       display: block;
     }
@@ -53,6 +55,9 @@ import { gsap } from 'gsap';
       font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.04em;
+      color: var(--vk-ink, #0c1612);
+      background: none;
+      -webkit-text-fill-color: var(--vk-ink, #0c1612);
     }
     .loader__sub {
       margin: 0;
@@ -60,7 +65,7 @@ import { gsap } from 'gsap';
       font-size: 0.72rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(244, 240, 234, 0.65);
+      color: var(--vk-muted, #6a7871);
     }
   `,
 })

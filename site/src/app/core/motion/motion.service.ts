@@ -20,6 +20,7 @@ export class MotionService {
   private magnetCleanups: Array<() => void> = [];
   private pageEnhancers: Array<() => void> = [];
   private videoObserver: MutationObserver | null = null;
+  private anchorClickHandler: ((e: MouseEvent) => void) | null = null;
 
   init(): void {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -27,6 +28,7 @@ export class MotionService {
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     gsap.registerPlugin(ScrollTrigger);
     this.enforceSilentVideos();
+    this.bindAnchorScroll();
 
     if (!this.reduced) {
       this.lenis = new Lenis({ duration: 1.15, smoothWheel: true });
@@ -45,6 +47,48 @@ export class MotionService {
 
     this.destroyRef.onDestroy(() => this.destroy());
     queueMicrotask(() => this.refreshPageMotion());
+  }
+
+  /** Smooth-scroll to a section id (works with Lenis). */
+  scrollToId(id: string): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const el = this.document.getElementById(id);
+    if (!el) return;
+
+    const nav = this.document.querySelector('.top') as HTMLElement | null;
+    const offset = -((nav?.offsetHeight ?? 76) + 12);
+
+    if (this.lenis) {
+      this.lenis.scrollTo(el, { offset, duration: 1.15 });
+    } else {
+      const top = el.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top, behavior: this.reduced ? 'auto' : 'smooth' });
+    }
+  }
+
+  private bindAnchorScroll(): void {
+    if (this.anchorClickHandler) return;
+
+    this.anchorClickHandler = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#' || href.startsWith('#!')) return;
+
+      const id = decodeURIComponent(href.slice(1));
+      if (!id || !this.document.getElementById(id)) return;
+
+      e.preventDefault();
+      this.scrollToId(id);
+      history.pushState(null, '', href);
+    };
+
+    this.document.addEventListener('click', this.anchorClickHandler);
   }
 
   /** Keep every <video> muted — no audio on this site. */
@@ -188,6 +232,10 @@ export class MotionService {
 
   private destroy(): void {
     this.clearMagnets();
+    if (this.anchorClickHandler) {
+      this.document.removeEventListener('click', this.anchorClickHandler);
+      this.anchorClickHandler = null;
+    }
     this.videoObserver?.disconnect();
     this.videoObserver = null;
     if (this.tickerFn) gsap.ticker.remove(this.tickerFn);

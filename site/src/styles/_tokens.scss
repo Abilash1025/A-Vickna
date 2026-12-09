@@ -1,18 +1,33 @@
 :root {
-  /* Bolder workshop system — portfolio confidence + A-Vickna green */
-  --vk-paper: #f4f0ea;
-  --vk-paper-deep: #ebe4da;
-  --vk-ink: #101218;
-  --vk-ink-soft: #3d4450;
-  --vk-muted: #6a7180;
-  --vk-line: #d9d0c4;
+  /* Premium white canvas — BoreBro soft surfaces + Portfolio elevation, A-Vickna green */
+  --vk-paper: #ffffff;
+  --vk-paper-deep: #f2f5f4;
+  --vk-soft: #eef4f1;
+  --vk-ink: #0c1612;
+  --vk-ink-soft: #3d4a44;
+  --vk-muted: #6a7871;
+  --vk-line: #e2e8e5;
+  --vk-line-strong: #cfd8d3;
   --vk-accent: #2f5d50;
   --vk-accent-hover: #23483e;
-  --vk-accent-soft: rgba(47, 93, 80, 0.12);
+  --vk-accent-soft: rgba(47, 93, 80, 0.1);
   --vk-ember: #c45c26;
   --vk-white: #ffffff;
   --vk-deep: #0c1210;
-  --vk-stamp-shadow: 0 18px 44px rgba(16, 18, 24, 0.16);
+  --vk-deep-2: #15241e;
+
+  /* Elevation ladder (NS Print / Portfolio / BoreBro method — ink-tinted) */
+  --vk-elev-1: 0 4px 16px rgba(12, 22, 18, 0.06);
+  --vk-elev-2: 0 12px 40px rgba(12, 22, 18, 0.08);
+  --vk-elev-3: 0 24px 60px rgba(12, 22, 18, 0.12);
+  --vk-shadow-xs: 0 1px 2px rgba(12, 22, 18, 0.05);
+  --vk-shadow-soft: 0 6px 18px rgba(12, 22, 18, 0.06);
+  --vk-shadow-sm: 0 14px 34px -18px rgba(12, 22, 18, 0.14);
+  --vk-shadow-md: 0 24px 50px -24px rgba(12, 22, 18, 0.18);
+  --vk-shadow-lg: 0 40px 80px -36px rgba(12, 22, 18, 0.22);
+  --vk-shadow-pop: 0 28px 64px rgba(47, 93, 80, 0.16);
+  --vk-stamp-shadow: var(--vk-shadow-md);
+  --vk-glow: 0 18px 48px -16px rgba(47, 93, 80, 0.35);
 
   --vk-borebro: #3a63d8;
   --vk-flowpart: #4f0606;

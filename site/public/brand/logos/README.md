@@ -1,6 +1,6 @@
 # Ink Block B — locked family (individual HQ marks)
 
-Shared pattern: **inset white frame + baseline bar** inside a solid rounded square.
+Shared pattern: **inset white frame + baseline bar** inside a solid rounded square (cream outer canvas whitened to `#fff`).
 
 | File | Brand | Color cue |
 |------|-------|-----------|

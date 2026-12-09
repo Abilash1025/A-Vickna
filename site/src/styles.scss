@@ -31,8 +31,8 @@ body {
   min-height: 100vh;
   color: var(--vk-ink);
   background:
-    radial-gradient(1100px 520px at 8% -8%, rgba(47, 93, 80, 0.14), transparent 55%),
-    radial-gradient(900px 480px at 100% 0%, rgba(196, 92, 38, 0.08), transparent 48%),
+    radial-gradient(ellipse 70% 55% at 85% -5%, rgba(47, 93, 80, 0.07), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 0% 20%, rgba(47, 93, 80, 0.04), transparent 50%),
     var(--vk-paper);
   font-family: var(--vk-font-body);
   font-optical-sizing: auto;
@@ -124,21 +124,134 @@ p {
 .vk-btn--primary {
   background: var(--vk-accent);
   color: var(--vk-white);
-  box-shadow: 0 14px 30px rgba(47, 93, 80, 0.28);
+  box-shadow: var(--vk-glow);
 }
 
 .vk-btn--primary:hover {
   background: var(--vk-accent-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--vk-shadow-pop);
 }
 
 .vk-btn--ghost {
-  background: color-mix(in srgb, var(--vk-white) 70%, transparent);
-  border-color: var(--vk-line);
+  background: var(--vk-white);
+  border-color: var(--vk-line-strong);
   color: var(--vk-ink);
+  box-shadow: var(--vk-shadow-xs);
 }
 
 .vk-btn--ghost:hover {
-  border-color: var(--vk-ink);
+  border-color: color-mix(in srgb, var(--vk-accent) 45%, var(--vk-line));
+  transform: translateY(-3px);
+  box-shadow: var(--vk-shadow-soft);
+  color: var(--vk-accent);
+}
+
+/* White logo plate — Ink Block stamps sit on white */
+.vk-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: var(--vk-white);
+  border: 1px solid var(--vk-line);
+  box-shadow: var(--vk-shadow-sm);
+}
+
+.vk-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.vk-mark--lg {
+  padding: 0.45rem;
+  border-radius: 18px;
+  box-shadow: var(--vk-elev-2);
+}
+
+.vk-mark--lg img {
+  border-radius: 14px;
+}
+
+.vk-mark--sm {
+  padding: 0.28rem;
+  border-radius: 12px;
+  box-shadow: var(--vk-shadow-xs);
+}
+
+.vk-mark--sm img {
+  border-radius: 8px;
+}
+
+/* NS Print–style section opener */
+.vk-head-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--vk-radius-lg);
+  background: var(--vk-white);
+  border: 1px solid var(--vk-line);
+  box-shadow: var(--vk-elev-1);
+}
+
+.vk-head-split__main h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  margin: 0.4rem 0 0;
+  max-width: 16ch;
+  letter-spacing: -0.045em;
+}
+
+.vk-head-split__side {
+  max-width: 36rem;
+}
+
+.vk-head-split__side .vk-lede,
+.vk-head-split__side p {
+  margin: 0;
+  color: var(--vk-ink-soft);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  line-height: 1.65;
+}
+
+/* Elevated white surfaces */
+.vk-elev {
+  background: var(--vk-white);
+  border: 1px solid var(--vk-line);
+  border-radius: var(--vk-radius);
+  box-shadow: var(--vk-elev-1);
+}
+
+.vk-elev--lg {
+  border-radius: var(--vk-radius-lg);
+  box-shadow: var(--vk-elev-2);
+}
+
+.vk-elev--lift {
+  transition:
+    transform 280ms var(--vk-ease),
+    box-shadow 280ms var(--vk-ease),
+    border-color 280ms var(--vk-ease);
+}
+
+.vk-elev--lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--vk-line-strong);
+  box-shadow: var(--vk-elev-3);
+}
+
+@media (max-width: 820px) {
+  .vk-head-split {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

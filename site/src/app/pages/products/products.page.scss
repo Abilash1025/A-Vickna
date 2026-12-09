@@ -21,8 +21,17 @@ h1 {
   padding: 1.1rem;
   border: 1px solid var(--vk-line);
   border-radius: var(--vk-radius-lg);
-  background: color-mix(in srgb, var(--vk-white) 75%, var(--vk-paper));
+  background: var(--vk-white);
+  box-shadow: var(--vk-shadow-soft);
   scroll-margin-top: calc(var(--vk-nav) + 1rem);
+  transition:
+    transform 280ms var(--vk-ease),
+    box-shadow 280ms var(--vk-ease);
+}
+
+.row:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--vk-shadow-md);
 }
 
 .row img {
