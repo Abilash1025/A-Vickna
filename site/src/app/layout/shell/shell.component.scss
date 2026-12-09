@@ -1,0 +1,125 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--vk-paper) 78%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--vk-line) 75%, transparent);
+}
+
+.top__inner {
+  min-height: var(--vk-nav);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--vk-font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 1.1rem;
+}
+
+.brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: var(--vk-stamp-shadow);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: auto;
+}
+
+.nav a {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  color: var(--vk-ink-soft);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition:
+    background 180ms var(--vk-ease),
+    color 180ms var(--vk-ease);
+}
+
+.nav a:hover {
+  color: var(--vk-ink);
+  background: var(--vk-accent-soft);
+}
+
+.top__cta {
+  min-height: 2.65rem;
+  padding-inline: 1.05rem;
+  font-size: 0.92rem;
+}
+
+.foot {
+  border-top: 1px solid var(--vk-line);
+  padding: 2.4rem 0 3rem;
+  background: color-mix(in srgb, var(--vk-paper-deep) 80%, transparent);
+}
+
+.foot__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.foot__brand {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  max-width: 36rem;
+}
+
+.foot__brand img {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: var(--vk-stamp-shadow);
+}
+
+.foot__brand strong {
+  display: block;
+  font-family: var(--vk-font-display);
+  font-size: 1.15rem;
+  margin-bottom: 0.2rem;
+}
+
+.foot__brand p,
+.foot__note {
+  color: var(--vk-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .top__cta {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mockup 01 — Workshop Cinematic · A-Vickna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <style>
+    :root{--paper:#f7f4ef;--ink:#1a1c22;--soft:#4a4f5c;--muted:#6f7583;--line:#e4ddd3;--accent:#2f5d50;--ember:#c45c26;--gutter:clamp(1rem,4vw,3rem);--max:1120px;--ease:cubic-bezier(.22,1,.36,1)}
+    *{box-sizing:border-box} html.lenis,html.lenis body{height:auto}
+    body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+    h1,h2,h3{font-family:Syne,sans-serif;letter-spacing:-.04em;line-height:1.05;margin:0}
+    a{color:inherit;text-decoration:none}.wrap{width:min(100% - var(--gutter)*2,var(--max));margin-inline:auto}
+    .top{position:fixed;inset:0 0 auto;z-index:40;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--paper) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+    .top__in{min-height:68px;display:flex;align-items:center;gap:1rem}.brand{display:flex;align-items:center;gap:.65rem;font-family:Syne,sans-serif;font-weight:700}
+    .brand img{width:40px;height:40px;border-radius:11px;object-fit:cover}.nav{margin-left:auto;display:flex;gap:.2rem}
+    .nav a{padding:.45rem .75rem;border-radius:999px;color:var(--soft);font-weight:500;font-size:.92rem}.nav a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--ink)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.2rem;border-radius:999px;font-weight:600;border:1.5px solid transparent;transition:transform .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease)}
+    .btn:hover{transform:translateY(-2px)}.btn-p{background:var(--accent);color:#fff;box-shadow:0 12px 28px rgba(47,93,80,.25)}.btn-g{border-color:var(--line)}
+    .hero{position:relative;min-height:100vh;display:grid;align-items:end;isolation:isolate;overflow:clip}
+    .hero video,.hero .veil{position:absolute;inset:0}.hero video{width:100%;height:100%;object-fit:cover;z-index:-2}
+    .hero .veil{z-index:-1;background:linear-gradient(180deg,rgba(26,28,34,.2),rgba(26,28,34,.72) 58%,rgba(26,28,34,.88))}
+    .hero__copy{padding:7rem 0 4rem;color:#f7f4ef;max-width:40rem}
+    .hero__brand{display:flex;align-items:center;gap:.85rem;margin-bottom:1.2rem}
+    .hero__brand img{width:72px;height:72px;border-radius:18px;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .hero__name{font-family:Syne,sans-serif;font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;line-height:1}
+    .hero h1{font-size:clamp(1.6rem,3.5vw,2.5rem);max-width:15ch;margin:.2rem 0 .9rem}
+    .hero p{color:rgba(247,244,239,.82);max-width:34rem;margin-bottom:1.4rem}.hero .actions{display:flex;flex-wrap:wrap;gap:.7rem}
+    .hero .btn-g{border-color:rgba(247,244,239,.35);color:#f7f4ef}
+    section{padding:clamp(3.5rem,8vw,6.5rem) 0}.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .lede{max-width:38rem;color:var(--soft);margin:.6rem 0 0}.sec h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:.45rem 0}
+    .stamps{margin-top:2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+    .stamp{padding:.8rem;border:1px solid var(--line);border-radius:20px;background:#fff;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+    .stamp:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 20px 44px rgba(26,28,34,.1)}
+    .stamp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.stamp h3{margin:.7rem 0 .25rem;font-size:1.05rem}.stamp p{color:var(--muted);font-size:.86rem;margin:0}
+    .split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,4vw,2.5rem);align-items:center}
+    .shot{margin:0;border-radius:24px;overflow:hidden;box-shadow:0 18px 48px rgba(26,28,34,.12)}.shot img{width:100%;aspect-ratio:4/3;object-fit:cover}
+    .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem}
+    .case{padding:1.1rem 0;border-top:2px solid var(--accent)}.case .k{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+    .case h3{font-size:1.25rem;margin:.35rem 0}.case p{color:var(--soft);font-size:.95rem}
+    .origin{max-width:46rem;padding:clamp(1.4rem,3vw,2.2rem);border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--paper) 40%,#fff));box-shadow:0 16px 40px rgba(26,28,34,.07)}
+    .origin img{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:.9rem}.origin p{color:var(--soft)}
+    .contact{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between}
+    .back{position:fixed;right:1rem;bottom:1rem;z-index:50;background:var(--ink);color:#fff;padding:.65rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600}
+    [data-reveal]{opacity:0;transform:translateY(28px)}
+    @media(max-width:900px){.nav{display:none}.stamps,.cases{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+    @media(max-width:560px){.stamps,.cases{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.hero video{display:none}.hero{background:center/cover url('./media/hero-still.jpg')}}
+  </style>
+</head>
+<body>
+  <a class="back" href="./index.html">All mockups</a>
+  <header class="top"><div class="wrap top__in">
+    <a class="brand" href="#top"><img src="./media/a-vickna.jpg" alt="" /><span>A-Vickna</span></a>
+    <nav class="nav"><a href="#about">About</a><a href="#products">Products</a><a href="#studio">Studio</a><a href="#origin">Origin</a><a href="#contact">Contact</a></nav>
+  </div></header>
+
+  <section class="hero" id="top">
+    <video autoplay muted loop playsinline poster="./media/hero-still.jpg"><source src="./media/hero-loop.mp4" type="video/mp4" /></video>
+    <div class="veil"></div>
+    <div class="wrap hero__copy">
+      <div class="hero__brand" data-hero>
+        <img src="./media/a-vickna.jpg" alt="" />
+        <div class="hero__name">A-Vickna</div>
+      </div>
+      <h1 data-hero>Software I build when the day job sleeps.</h1>
+      <p data-hero>One-page workshop: about me, portfolio craft, five products, and client work — animated with intent.</p>
+      <div class="actions" data-hero>
+        <a class="btn btn-p" href="#products">Explore products</a>
+        <a class="btn btn-g" href="#studio">Client work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about"><div class="wrap split">
+    <div>
+      <p class="eyebrow" data-reveal>About · Vickna</p>
+      <h2 data-reveal>Named for the name that almost was.</h2>
+      <p class="lede" data-reveal>I ship production web + robotics by day. After hours I run A-Vickna — private-first products and select client sites. Portfolio craft lives here too: Angular, NestJS, Laravel, URScript, ROS.</p>
+    </div>
+    <figure class="shot" data-reveal><img src="./media/hero-still.jpg" alt="Vickna at the desk" /></figure>
+  </div></section>
+
+  <section class="sec" id="products"><div class="wrap">
+    <p class="eyebrow" data-reveal>Products</p>
+    <h2 data-reveal>Five ink stamps. One workshop.</h2>
+    <p class="lede" data-reveal>Kindred · BoreBro · FlowPart · QRPIC · ToolArc</p>
+    <div class="stamps">
+      <article class="stamp" data-reveal><img src="./media/kindred.jpg" alt="Kindred" /><h3>Kindred</h3><p>Letters that land.</p></article>
+      <article class="stamp" data-reveal><img src="./media/borebro.jpg" alt="BoreBro" /><h3>BoreBro</h3><p>Tap. Feel better.</p></article>
+      <article class="stamp" data-reveal><img src="./media/flowpart.jpg" alt="FlowPart" /><h3>FlowPart</h3><p>Local project IQ.</p></article>
+      <article class="stamp" data-reveal><img src="./media/qrpic.jpg" alt="QRPIC" /><h3>QRPIC</h3><p>Image → QR set.</p></article>
+      <article class="stamp" data-reveal><img src="./media/toolarc.jpg" alt="ToolArc" /><h3>ToolArc</h3><p>300 private tools.</p></article>
+    </div>
+  </div></section>
+
+  <section class="sec" id="studio"><div class="wrap">
+    <p class="eyebrow" data-reveal>Studio · Portfolio clients</p>
+    <h2 data-reveal>Sites for real businesses.</h2>
+    <div class="cases">
+      <article class="case" data-reveal><p class="k">Colombo · Print</p><h3>NS Print Mart</h3><p>Brand-first press site with production-line motion.</p></article>
+      <article class="case" data-reveal><p class="k">Dubai · Fitness</p><h3>ZidFit</h3><p>Trainer platform presence — programs & booking story.</p></article>
+      <article class="case" data-reveal><p class="k">Publishing</p><h3>Script Art House</h3><p>Authors from draft toward the shelf.</p></article>
+    </div>
+  </div></section>
+
+  <section class="sec" id="origin"><div class="wrap">
+    <div class="origin" data-reveal>
+      <img src="./media/a-vickna.jpg" alt="" />
+      <p class="eyebrow">Why Vickna</p>
+      <h2 style="margin:.4rem 0 .8rem">Abilash for the world. Vickna for the work I choose.</h2>
+      <p>Mom had two names ready — Abilasha or Vickna Sagar. Nurses asked too fast. She wrote Abilash. This workshop reclaims Vickna.</p>
+    </div>
+  </div></section>
+
+  <section class="sec" id="contact"><div class="wrap contact">
+    <div data-reveal>
+      <p class="eyebrow">Contact</p>
+      <h2>Write to the workshop</h2>
+      <p class="lede">Studio brief or product feedback — placeholders for now.</p>
+    </div>
+    <a class="btn btn-p" href="mailto:hello@a-vickna.example" data-reveal>Say hello</a>
+  </div></section>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      const lenis = new Lenis({ duration: 1.1 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t)=>lenis.raf(t*1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+    gsap.from('[data-hero]', { opacity:0, y:24, duration:.9, stagger:.08, ease:'power3.out' });
+    gsap.utils.toArray('[data-reveal]').forEach((el)=>{
+      gsap.to(el,{opacity:1,y:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+  </script>
+</body>
+</html>

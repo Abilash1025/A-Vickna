@@ -1,0 +1,36 @@
+<div class="shell">
+  <header class="top">
+    <div class="vk-wrap top__inner">
+      <a href="#top" class="brand" aria-label="A-Vickna home">
+        <img src="/brand/logos/a-vickna.jpg" width="44" height="44" alt="" />
+        <span>A-Vickna</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        @for (link of links; track link.href) {
+          <a [href]="link.href">{{ link.label }}</a>
+        }
+      </nav>
+
+      <a href="#contact" class="vk-btn vk-btn--primary top__cta" data-magnetic>Start a project</a>
+    </div>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <footer class="foot">
+    <div class="vk-wrap foot__inner">
+      <div class="foot__brand">
+        <img src="/brand/logos/a-vickna.jpg" width="56" height="56" alt="A-Vickna" />
+        <img src="/brand/logos/abilash-portfolio.jpg" width="56" height="56" alt="Abilash" />
+        <div>
+          <strong>A-Vickna</strong>
+          <p>Software company by Vickna · Founder Abilash · Sri Lanka</p>
+        </div>
+      </div>
+      <p class="foot__note">Ink Block B family · Built at night · Shipped for real</p>
+    </div>
+  </footer>
+</div>

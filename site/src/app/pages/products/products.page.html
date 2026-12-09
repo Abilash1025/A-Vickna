@@ -1,0 +1,22 @@
+<section class="page vk-wrap">
+  <p class="vk-eyebrow" data-reveal>Products</p>
+  <h1 data-reveal>The A-Vickna constellation</h1>
+  <p class="vk-lede" data-reveal>
+    Five stamps. One workshop. Live product links are placeholders for now — we will wire them when
+    each app is ready to share.
+  </p>
+
+  <div class="list">
+    @for (p of products; track p.slug) {
+      <article class="row" [attr.id]="p.slug" data-reveal>
+        <img [src]="p.logo" [alt]="p.name + ' logo'" width="120" height="120" />
+        <div class="row__body">
+          <h2>{{ p.name }}</h2>
+          <p class="tag">{{ p.tagline }}</p>
+          <p>{{ p.blurb }}</p>
+          <a class="vk-btn vk-btn--ghost" [href]="p.href">Open app (soon)</a>
+        </div>
+      </article>
+    }
+  </div>
+</section>

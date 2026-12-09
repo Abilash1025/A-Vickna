@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A-Vickna · Mockup B — Case Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f7f4ee;
+        --ink: #101218;
+        --soft: #3d4450;
+        --muted: #6a7180;
+        --line: #d5cdc0;
+        --accent: #2f5d50;
+        --deep: #0c1210;
+        --white: #fff;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --max: 1180px;
+        --g: clamp(1.2rem, 4vw, 2.75rem);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Geist, system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      img,
+      video {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Syne, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .wrap {
+        width: min(100% - (var(--g) * 2), var(--max));
+        margin-inline: auto;
+      }
+      .eyebrow {
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.9rem;
+        padding: 0.65rem 1.2rem;
+        border-radius: 999px;
+        font-weight: 700;
+        background: var(--accent);
+        color: #fff;
+      }
+      .mockbar {
+        position: sticky;
+        top: 0;
+        z-index: 70;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.55rem var(--g);
+        background: var(--deep);
+        color: #f4f0ea;
+        font-size: 0.82rem;
+      }
+      .mockbar a {
+        color: #9fd0c0;
+        font-weight: 600;
+      }
+      .top {
+        border-bottom: 1px solid var(--line);
+        background: color-mix(in srgb, var(--paper) 90%, transparent);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 36px;
+        z-index: 50;
+      }
+      .top__in {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: Syne, sans-serif;
+        font-weight: 800;
+      }
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        object-fit: cover;
+      }
+      .nav {
+        margin-left: auto;
+        display: flex;
+        gap: 0.2rem;
+      }
+      .nav a {
+        padding: 0.4rem 0.7rem;
+        color: var(--soft);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      /* hero manifesto */
+      .hero {
+        padding: 4rem 0 3rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero__row {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2.5rem;
+        align-items: end;
+      }
+      .hero h1 {
+        font-size: clamp(2.8rem, 6.5vw, 5rem);
+        max-width: 10ch;
+        margin: 1rem 0 1.2rem;
+      }
+      .hero__desc {
+        color: var(--soft);
+        max-width: 34rem;
+        font-size: 1.1rem;
+        margin-bottom: 1.4rem;
+      }
+      .hero__actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .hero__actions .ghost {
+        font-weight: 700;
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .hero__still {
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 22px 50px rgba(16, 18, 24, 0.12);
+      }
+      .hero__still video {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+      }
+
+      /* product case index */
+      .index {
+        padding: 4rem 0 5rem;
+      }
+      .index__head {
+        margin-bottom: 2rem;
+      }
+      .index__head h2 {
+        font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+        margin: 0.4rem 0 0.6rem;
+      }
+      .index__stage {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 1.5rem;
+        min-height: 560px;
+        align-items: stretch;
+      }
+      .index__list {
+        border-top: 1px solid var(--line);
+      }
+      .index__item {
+        display: grid;
+        grid-template-columns: 2.2rem 1fr auto;
+        gap: 0.75rem;
+        align-items: center;
+        width: 100%;
+        padding: 1.05rem 0.2rem;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: transparent;
+        text-align: left;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+        transition: background 0.2s var(--ease);
+      }
+      .index__item:hover,
+      .index__item.is-active {
+        background: rgba(47, 93, 80, 0.06);
+      }
+      .index__item .n {
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .index__item h3 {
+        font-size: 1.25rem;
+      }
+      .index__item .tag {
+        color: var(--soft);
+        font-size: 0.88rem;
+        margin-top: 0.2rem;
+      }
+      .index__item .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--line);
+      }
+      .index__item.is-active .dot {
+        background: var(--accent);
+        box-shadow: 0 0 0 4px rgba(47, 93, 80, 0.15);
+      }
+      .spotlight {
+        position: sticky;
+        top: 120px;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--deep);
+        box-shadow: 0 24px 56px rgba(16, 18, 24, 0.14);
+        align-self: start;
+      }
+      .spotlight__chrome {
+        display: flex;
+        gap: 0.35rem;
+        align-items: center;
+        padding: 0.65rem 0.85rem;
+        background: #0a0f0d;
+        color: rgba(244, 240, 234, 0.75);
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.68rem;
+      }
+      .spotlight__chrome i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .spotlight__chrome i:nth-child(2) {
+        background: #febc2e;
+      }
+      .spotlight__chrome i:nth-child(3) {
+        background: #28c840;
+      }
+      .spotlight img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        object-position: top;
+      }
+      .spotlight__copy {
+        padding: 1.1rem 1.15rem 1.3rem;
+        background: #fff;
+        color: var(--ink);
+      }
+      .spotlight__copy h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.35rem;
+      }
+      .spotlight__copy p {
+        color: var(--soft);
+        font-size: 0.95rem;
+      }
+
+      .band {
+        padding: 4rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .band h2 {
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        margin: 0.35rem 0 0.7rem;
+        max-width: 16ch;
+      }
+      .lede {
+        color: var(--soft);
+        max-width: 40rem;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 1.5rem;
+      }
+      .meta {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0 0;
+        border-top: 1px solid var(--line);
+      }
+      .meta li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .meta span {
+        color: var(--muted);
+        font-family: 'Geist Mono', monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .clients {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+      }
+      .clients a {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .clients img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        object-position: top;
+      }
+      .clients .tx {
+        padding: 0.9rem 1rem 1.1rem;
+      }
+      .clients h3 {
+        font-size: 1.1rem;
+        margin: 0.25rem 0;
+      }
+      .clients p {
+        color: var(--soft);
+        font-size: 0.88rem;
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        max-width: 920px;
+      }
+      form {
+        display: grid;
+        gap: 0.8rem;
+        padding: 1.2rem;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+      }
+      label {
+        display: grid;
+        gap: 0.3rem;
+        font-weight: 600;
+        font-size: 0.88rem;
+      }
+      input,
+      textarea {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 0.7rem 0.8rem;
+        font: inherit;
+      }
+      footer {
+        padding: 2rem 0 3rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      @media (max-width: 960px) {
+        .nav {
+          display: none;
+        }
+        .hero__row,
+        .index__stage,
+        .about-grid,
+        .clients,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+        .spotlight {
+          position: relative;
+          top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mockbar">
+      <span>Mockup B · Case Index</span>
+      <span>
+        <a href="./index.html">All directions</a> ·
+        <a href="./01-editorial.html">A</a> ·
+        <a href="./03-film-rail.html">C</a>
+      </span>
+    </div>
+
+    <header class="top">
+      <div class="wrap top__in">
+        <a class="brand" href="#top"><img src="/brand/logos/a-vickna.jpg" alt="" /><span>A-Vickna</span></a>
+        <nav class="nav">
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#clients">Clients</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="btn" href="#contact">Start a project</a>
+      </div>
+    </header>
+
+    <section class="hero wrap" id="top">
+      <div class="hero__row">
+        <div>
+          <p class="eyebrow">A-Vickna · Software company</p>
+          <h1>Products in the index. Craft in the spotlight.</h1>
+          <p class="hero__desc">
+            Browse the company catalog like a studio case index — hover a product, see the real UI.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#products">Open catalog</a>
+            <a class="ghost" href="#contact">Start a project</a>
+          </div>
+        </div>
+        <div class="hero__still">
+          <video autoplay muted loop playsinline poster="/media/robot-still.jpg">
+            <source src="/media/robot-loop.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="index wrap" id="products">
+      <div class="index__head">
+        <p class="eyebrow">Product catalog</p>
+        <h2>Five products. One company.</h2>
+        <p class="lede">Select a row — the spotlight updates with the live product screen.</p>
+      </div>
+
+      <div class="index__stage">
+        <div class="index__list" id="plist">
+          <button class="index__item is-active" type="button" data-i="0">
+            <span class="n">01</span>
+            <div>
+              <h3>Kindred</h3>
+              <div class="tag">Kind words are light, but they land.</div>
+            </div>
+            <span class="dot"></span>
+          </button>
+          <button class="index__item" type="button" data-i="1">
+            <span class="n">02</span>
+            <div>
+              <h3>BoreBro</h3>
+              <div class="tag">Tap something dumb. Feel better.</div>
+            </div>
+            <span class="dot"></span>
+          </button>
+          <button class="index__item" type="button" data-i="2">
+            <span class="n">03</span>
+            <div>
+              <h3>FlowPart</h3>
+              <div class="tag">Project intelligence in the browser.</div>
+            </div>
+            <span class="dot"></span>
+          </button>
+          <button class="index__item" type="button" data-i="3">
+            <span class="n">04</span>
+            <div>
+              <h3>QRPIC</h3>
+              <div class="tag">Image to QR set. Reconstruct with confidence.</div>
+            </div>
+            <span class="dot"></span>
+          </button>
+          <button class="index__item" type="button" data-i="4">
+            <span class="n">05</span>
+            <div>
+              <h3>ToolArc</h3>
+              <div class="tag">Everyday tools. Private by default.</div>
+            </div>
+            <span class="dot"></span>
+          </button>
+        </div>
+
+        <aside class="spotlight" id="spot">
+          <div class="spotlight__chrome"><i></i><i></i><i></i><b id="spotName">Kindred</b></div>
+          <img id="spotImg" src="/media/products/shots/kindred.png" alt="" />
+          <div class="spotlight__copy">
+            <h3 id="spotTitle">Kindred</h3>
+            <p id="spotBlurb">Signup-free global connection — anonymous letters, kindness, perspectives.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band" id="about">
+      <div class="wrap">
+        <p class="eyebrow">About</p>
+        <h2>Private-first products. Brand-true client software.</h2>
+        <div class="about-grid">
+          <p class="lede">
+            A-Vickna is a software company run by Vickna (Ravichandran Abilash) — Angular products and
+            full-stack client systems with NestJS, Laravel, Node.js, Firebase, and SQL/NoSQL.
+          </p>
+          <ul class="meta">
+            <li><span>Company</span><strong>A-Vickna</strong></li>
+            <li><span>Founder</span><strong>Vickna · Abilash</strong></li>
+            <li><span>Base</span><strong>Negombo, Sri Lanka</strong></li>
+            <li><span>Focus</span><strong>Products + clients</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="clients">
+      <div class="wrap">
+        <p class="eyebrow">Clients</p>
+        <h2>Selected client software</h2>
+        <div class="clients">
+          <a href="#">
+            <img src="/media/products/nsprint/hero.png" alt="" />
+            <div class="tx"><h3>NS Print Mart</h3><p>Printing · Colombo</p></div>
+          </a>
+          <a href="https://zidfit.com" target="_blank" rel="noopener">
+            <img src="/media/portfolio/zidfit.png" alt="" />
+            <div class="tx"><h3>ZidFit</h3><p>Fitness · Dubai</p></div>
+          </a>
+          <a href="https://scriptarthouse.com/" target="_blank" rel="noopener">
+            <img src="/media/portfolio/script-art-house.png" alt="" />
+            <div class="tx"><h3>Script Art House</h3><p>Publishing</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="contact">
+      <div class="wrap contact">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Start a software project</h2>
+          <p class="lede">Tell us what you need. Mockup form only.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Mockup only');">
+          <label>Name <input required /></label>
+          <label>Message <textarea rows="4" required></textarea></label>
+          <button class="btn" type="submit">Send on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <footer><div class="wrap">A-Vickna · Mockup B · Case Index</div></footer>
+
+    <script>
+      const products = [
+        {
+          name: 'Kindred',
+          img: '/media/products/shots/kindred.png',
+          blurb: 'Signup-free global connection — anonymous letters, kindness, perspectives.',
+        },
+        {
+          name: 'BoreBro',
+          img: '/media/products/shots/borebro.png',
+          blurb: 'A boredom desk with games, desk tools, and chill toys between real work.',
+        },
+        {
+          name: 'FlowPart',
+          img: '/media/products/shots/flowpart.png',
+          blurb: 'Critical Path, Scenario Lab, Lifecycle Manager — local IndexedDB persistence.',
+        },
+        {
+          name: 'QRPIC',
+          img: '/media/products/shots/qrpic.png',
+          blurb: 'Browser-only image encoding into QR module sets — no uploads.',
+        },
+        {
+          name: 'ToolArc',
+          img: '/media/products/shots/toolarc.png',
+          blurb: 'Three hundred free browser tools — clay workbench, local-first.',
+        },
+      ];
+      const items = [...document.querySelectorAll('.index__item')];
+      const spotName = document.getElementById('spotName');
+      const spotImg = document.getElementById('spotImg');
+      const spotTitle = document.getElementById('spotTitle');
+      const spotBlurb = document.getElementById('spotBlurb');
+
+      function activate(i) {
+        items.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
+        const p = products[i];
+        spotName.textContent = p.name;
+        spotImg.src = p.img;
+        spotImg.alt = p.name;
+        spotTitle.textContent = p.name;
+        spotBlurb.textContent = p.blurb;
+      }
+
+      items.forEach((el) => {
+        el.addEventListener('mouseenter', () => activate(+el.dataset.i));
+        el.addEventListener('focus', () => activate(+el.dataset.i));
+        el.addEventListener('click', () => activate(+el.dataset.i));
+      });
+    </script>
+  </body>
+</html>

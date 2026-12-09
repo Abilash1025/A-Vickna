@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mockup 03 — Kinetic Magazine · A-Vickna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Manrope:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <style>
+    :root{--bg:#f8f1e8;--ink:#14151a;--accent:#2f5d50;--line:#e2d7c8}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+    .back{position:fixed;right:1rem;bottom:1rem;z-index:50;background:#14151a;color:#fff;padding:.65rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none}
+    .rail{width:min(1080px,calc(100% - 2rem));margin:0 auto;padding:2rem 0 5rem}
+    .mast{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+    .mast strong{font-family:Syne,sans-serif;font-size:1.2rem}
+    .issue{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+    .mega{font-family:Syne,sans-serif;font-size:clamp(3rem,12vw,8.5rem);line-height:.9;letter-spacing:-.06em;margin:1.5rem 0;overflow:hidden}
+    .mega span{display:block}
+    .lead{font-family:Newsreader,Georgia,serif;font-size:clamp(1.2rem,2.4vw,1.65rem);max-width:28ch;line-height:1.35;margin:0 0 2rem}
+    .spread{display:grid;grid-template-columns:1.1fr .9fr;gap:1.25rem;margin:2.5rem 0;align-items:stretch}
+    .clip{overflow:hidden;border-radius:28px;min-height:360px;position:relative}
+    .clip img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+    .copy{padding:1rem 0}
+    .copy h2{font-family:Syne,sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;margin:0 0 .7rem}
+    .copy p{line-height:1.65;opacity:.8}
+    .products{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin:2rem 0}
+    .products figure{margin:0;text-align:center}
+    .products img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;filter:contrast(1.05)}
+    .products figcaption{margin-top:.45rem;font-family:Syne,sans-serif;font-size:.9rem}
+    .folio{border-top:1px solid var(--line);padding-top:2rem;display:grid;gap:1rem}
+    .row{display:grid;grid-template-columns:140px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+    .row img{width:140px;height:90px;object-fit:cover;border-radius:12px}
+    .row h3{font-family:Syne,sans-serif;margin:0 0 .2rem}
+    .row p{margin:0;opacity:.7;font-size:.92rem}
+    .tag{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+    @media(max-width:800px){.spread,.products,.row{grid-template-columns:1fr}.row img{width:100%;height:160px}}
+  </style>
+</head>
+<body>
+  <a class="back" href="./index.html">All mockups</a>
+  <div class="rail">
+    <div class="mast"><strong>A-Vickna</strong><span class="issue">Issue 01 · One page</span></div>
+    <h1 class="mega" id="mega"><span>Build</span><span>after</span><span>hours.</span></h1>
+    <p class="lead">A kinetic magazine layout for Vickna’s studio — about, products, and client folio in editorial rhythm.</p>
+
+    <div class="spread">
+      <div class="clip" data-clip><img src="./media/hero-still.jpg" alt="" /></div>
+      <div class="copy">
+        <h2>About the maker</h2>
+        <p>Abilash by certificate. Vickna in the workshop. Day job in production web & robotics. Night work: BoreBro, FlowPart, Kindred, QRPIC, ToolArc — plus NS Print, ZidFit, Script Art House.</p>
+      </div>
+    </div>
+
+    <h2 class="copy" style="font-family:Syne,sans-serif;font-size:2rem;margin:2rem 0 1rem">Product ink</h2>
+    <div class="products">
+      <figure><img src="./media/kindred.jpg" alt="Kindred" /><figcaption>Kindred</figcaption></figure>
+      <figure><img src="./media/borebro.jpg" alt="BoreBro" /><figcaption>BoreBro</figcaption></figure>
+      <figure><img src="./media/flowpart.jpg" alt="FlowPart" /><figcaption>FlowPart</figcaption></figure>
+      <figure><img src="./media/qrpic.jpg" alt="QRPIC" /><figcaption>QRPIC</figcaption></figure>
+      <figure><img src="./media/toolarc.jpg" alt="ToolArc" /><figcaption>ToolArc</figcaption></figure>
+    </div>
+
+    <div class="folio">
+      <div class="row"><img src="./media/robot-still.jpg" alt="" /><div><h3>NS Print Mart</h3><p>Print that makes a brand unignorable.</p></div><span class="tag">Client</span></div>
+      <div class="row"><img src="./media/projects-still.jpg" alt="" /><div><h3>ZidFit</h3><p>Dubai fitness platform presence.</p></div><span class="tag">Client</span></div>
+      <div class="row"><img src="./media/hero-still.jpg" alt="" /><div><h3>Script Art House</h3><p>Authors toward the shelf.</p></div><span class="tag">Client</span></div>
+    </div>
+
+    <div class="spread" style="margin-top:3rem">
+      <div class="copy">
+        <h2>Why Vickna</h2>
+        <p>Two names ready. One panicked certificate. One workshop reclaiming the almost-name.</p>
+      </div>
+      <div class="clip" data-clip><img src="./media/robot-still.jpg" alt="" /></div>
+    </div>
+  </div>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('#mega span',{y:'110%',duration:1,stagger:.12,ease:'power4.out'});
+    gsap.utils.toArray('[data-clip] img').forEach(img=>{
+      gsap.to(img,{scale:1,ease:'none',scrollTrigger:{trigger:img.parentElement,scrub:true,start:'top 80%',end:'bottom 20%'}});
+      gsap.from(img.parentElement,{clipPath:'inset(18% 12% 18% 12% round 28px)',duration:1.1,ease:'power3.out',scrollTrigger:{trigger:img.parentElement,start:'top 85%'}});
+    });
+    gsap.from('.products figure',{opacity:0,y:30,stagger:.08,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.products',start:'top 80%'}});
+  </script>
+</body>
+</html>

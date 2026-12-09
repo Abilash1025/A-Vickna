@@ -1,0 +1,34 @@
+:root {
+  /* Bolder workshop system — portfolio confidence + A-Vickna green */
+  --vk-paper: #f4f0ea;
+  --vk-paper-deep: #ebe4da;
+  --vk-ink: #101218;
+  --vk-ink-soft: #3d4450;
+  --vk-muted: #6a7180;
+  --vk-line: #d9d0c4;
+  --vk-accent: #2f5d50;
+  --vk-accent-hover: #23483e;
+  --vk-accent-soft: rgba(47, 93, 80, 0.12);
+  --vk-ember: #c45c26;
+  --vk-white: #ffffff;
+  --vk-deep: #0c1210;
+  --vk-stamp-shadow: 0 18px 44px rgba(16, 18, 24, 0.16);
+
+  --vk-borebro: #3a63d8;
+  --vk-flowpart: #4f0606;
+  --vk-kindred: #8b4a3a;
+  --vk-qrpic: #0b1f3a;
+  --vk-toolarc: #5a7863;
+
+  --vk-radius: 16px;
+  --vk-radius-lg: 26px;
+  --vk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --vk-font-display: 'Syne Variable', Syne, 'Space Grotesk', sans-serif;
+  --vk-font-body: 'Geist Variable', Geist, Manrope, system-ui, sans-serif;
+  --vk-font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --vk-nav: 76px;
+  --vk-gutter: clamp(1.1rem, 4vw, 3.25rem);
+  --vk-max: 1180px;
+}

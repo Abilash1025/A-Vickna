@@ -1,0 +1,226 @@
+<!-- HERO · brand + one idea + one visual -->
+<section class="hero" id="top">
+  <div class="vk-wrap hero__inner">
+    <div class="hero__text" #heroText>
+      <div class="hero__brandrow" #brandMark>
+        <img src="/brand/logos/a-vickna.jpg" width="72" height="72" alt="" />
+        <span>A-Vickna</span>
+      </div>
+
+      <h1 class="hero__title">Software that ships.</h1>
+
+      <p class="hero__desc">
+        A software company building private-first Angular products and brand-true client systems —
+        NestJS, Laravel, Node.js, and robotics-aware work with URScript &amp; ROS.
+      </p>
+
+      <div class="hero__actions">
+        <a class="vk-btn vk-btn--primary" href="#products" data-magnetic>View products</a>
+        <a class="vk-link" href="#contact">Start a project</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" #heroVisual>
+      <video
+        class="hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/media/robot-still.jpg"
+      >
+        <source src="/media/robot-loop.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT · editorial split -->
+<section class="section about" id="about">
+  <div class="vk-wrap about__grid">
+    <div class="about__lead">
+      <p class="vk-eyebrow">{{ about.eyebrow }}</p>
+      <h2>{{ about.title }}</h2>
+    </div>
+
+    <div class="about__body">
+      @for (p of about.body; track p) {
+        <p class="lede">{{ p }}</p>
+      }
+
+      <ul class="meta">
+        @for (m of about.meta; track m.label) {
+          <li>
+            <span>{{ m.label }}</span>
+            <strong>{{ m.value }}</strong>
+          </li>
+        }
+      </ul>
+
+      <div class="dual">
+        <div class="dual__item">
+          <img src="/brand/logos/a-vickna.jpg" alt="A-Vickna" />
+          <div>
+            <strong>A-Vickna</strong>
+            <span>Company mark</span>
+          </div>
+        </div>
+        <div class="dual__item">
+          <img src="/brand/logos/abilash-portfolio.jpg" alt="Abilash" />
+          <div>
+            <strong>Abilash</strong>
+            <span>Founder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vk-wrap how">
+    @for (h of about.how; track h.n) {
+      <article class="how__row">
+        <span>{{ h.n }}</span>
+        <div>
+          <h3>{{ h.title }}</h3>
+          <p>{{ h.text }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- PRODUCTS · stacked editorial cases -->
+<section class="section products" id="products">
+  <div class="vk-wrap products__head">
+    <p class="vk-eyebrow">Products</p>
+    <h2>Five products. One company.</h2>
+    <p class="vk-lede">Live product interfaces — real screens from the builds we ship.</p>
+  </div>
+
+  <div class="product-list vk-wrap">
+    @for (p of products; track p.slug; let i = $index) {
+      <article class="pcase" [style.--accent]="p.accent" [class.pcase--flip]="i % 2 === 1">
+        <div class="pcase__shot">
+          <div class="pcase__chrome">
+            <span></span><span></span><span></span>
+            <b>{{ p.name }}</b>
+          </div>
+          <img [src]="p.image" [alt]="p.name + ' interface'" loading="lazy" />
+        </div>
+        <div class="pcase__copy">
+          <img class="pcase__logo" [src]="p.logo" [alt]="p.name" />
+          <h3>{{ p.name }}</h3>
+          <p class="pcase__tag">{{ p.tagline }}</p>
+          <p class="pcase__blurb">{{ p.blurb }}</p>
+          <ul class="pcase__features">
+            @for (f of p.features.slice(0, 3); track f) {
+              <li>{{ f }}</li>
+            }
+          </ul>
+          <a class="vk-link" [href]="p.href">Open app (soon)</a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- WORKSHOP REEL — keep -->
+<section class="section reel" id="workshop">
+  <div class="vk-wrap">
+    <p class="vk-eyebrow">Workshop reel</p>
+    <h2>Built at night. Shipped for real.</h2>
+    <div class="reel-grid">
+      @for (r of reels; track r.caption) {
+        <figure class="reel-card">
+          <video autoplay muted loop playsinline preload="metadata" [poster]="r.poster">
+            <source [src]="r.src" type="video/mp4" />
+          </video>
+          <figcaption>{{ r.caption }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS · editorial grid -->
+<section class="section clients" id="clients">
+  <div class="vk-wrap clients__head">
+    <p class="vk-eyebrow">Client software</p>
+    <h2>Selected work for real businesses</h2>
+    <p class="vk-lede">Brand-true builds for printing, fitness, and publishing.</p>
+  </div>
+
+  <div class="client-grid vk-wrap">
+    @for (c of clients; track c.name) {
+      <a
+        class="ccase"
+        [href]="c.href"
+        [attr.target]="c.href.startsWith('http') ? '_blank' : null"
+        rel="noopener"
+      >
+        <div class="ccase__im">
+          <img [src]="c.image" [alt]="c.name" loading="lazy" />
+        </div>
+        <div class="ccase__tx">
+          <span class="k">{{ c.kind }}</span>
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.blurb }}</p>
+          <div class="tags">
+            @for (t of c.tags; track t) {
+              <span>{{ t }}</span>
+            }
+          </div>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="section origin" id="origin">
+  <div class="vk-wrap origin__grid">
+    <div class="origin__seal">
+      <img src="/brand/logos/a-vickna.jpg" alt="" />
+      <span>Origin</span>
+    </div>
+    <div class="origin__copy">
+      <p class="vk-eyebrow">Why Vickna</p>
+      <h2>{{ origin.title }}</h2>
+      @for (p of origin.paragraphs; track p) {
+        <p>{{ p }}</p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT · clean project form -->
+<section class="section contact" id="contact">
+  <div class="vk-wrap contact__inner">
+    <div class="contact__intro">
+      <p class="vk-eyebrow">Contact</p>
+      <h2>Start a software project</h2>
+      <p class="vk-lede">
+        Products, client sites, Angular systems, or robotics-aware builds. Message opens WhatsApp.
+      </p>
+      <div class="contact__links">
+        <a [href]="mailStudio()">Email</a>
+        <a [href]="contact.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a [href]="contact.github" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <form class="contact__form" (submit)="sendWhatsApp($event)">
+      <label>
+        <span>Name</span>
+        <input name="name" [(ngModel)]="formName" required autocomplete="name" />
+      </label>
+      <label>
+        <span>Message</span>
+        <textarea name="message" rows="5" [(ngModel)]="formMessage" required></textarea>
+      </label>
+      <button class="vk-btn vk-btn--primary" type="submit" data-magnetic>Send on WhatsApp</button>
+      <a class="contact__alt" [href]="mailStudio()">Or book by email · 15–20 min</a>
+    </form>
+  </div>
+</section>
