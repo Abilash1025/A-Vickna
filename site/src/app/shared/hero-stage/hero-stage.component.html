@@ -1,0 +1,117 @@
+<div
+  class="vk-stage"
+  #stageRoot
+  data-stage
+  (pointermove)="onPointer($event)"
+  (pointerleave)="onPointerLeave()"
+  role="img"
+  aria-label="A-Vickna workshop: engineers coding and shipping products"
+>
+  <div class="vk-stage__world" #world>
+    <div class="vk-stage__layer vk-stage__layer--far" data-depth="0.08">
+      <img
+        class="vk-stage__room"
+        src="/media/stage/vk-stage-room.webp"
+        alt=""
+        width="1600"
+        height="900"
+        decoding="async"
+      />
+      <div class="vk-stage__room-veil"></div>
+    </div>
+
+    <div class="vk-stage__layer vk-stage__layer--mid" data-depth="0.18">
+      <div class="vk-stage__brand-wall">
+        <span class="vk-stage__brand-plate">
+          <img src="/brand/logos/a-vickna.jpg" width="56" height="56" alt="" />
+        </span>
+        <span class="vk-stage__brand-copy">
+          <b>A-Vickna</b>
+          <small>Software company</small>
+        </span>
+      </div>
+
+      <img
+        class="vk-stage__board"
+        src="/media/stage/vk-stage-board.webp"
+        alt=""
+        width="420"
+        height="315"
+        decoding="async"
+      />
+    </div>
+
+    <div class="vk-stage__layer vk-stage__layer--crew" data-depth="0.32">
+      <figure class="vk-stage__char vk-stage__char--designer">
+        <img src="/media/stage/vk-char-designer.webp" alt="" width="420" height="560" decoding="async" />
+        <video
+          class="vk-stage__screen-feed vk-stage__screen-feed--monitor"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="/media/product-ui-still.jpg"
+        >
+          <source src="/media/product-ui-loop.mp4" type="video/mp4" />
+        </video>
+      </figure>
+
+      <figure class="vk-stage__char vk-stage__char--coder">
+        <img src="/media/stage/vk-char-coder.webp" alt="" width="380" height="506" decoding="async" />
+        <span class="vk-stage__laptop-glow"></span>
+      </figure>
+
+      <figure class="vk-stage__char vk-stage__char--lead">
+        <img src="/media/stage/vk-char-lead.webp" alt="" width="400" height="533" decoding="async" />
+        <video
+          class="vk-stage__screen-feed vk-stage__screen-feed--tablet"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="/media/coding-vickna-still.jpg"
+        >
+          <source src="/media/coding-vickna-loop.mp4" type="video/mp4" />
+        </video>
+      </figure>
+    </div>
+
+    <div class="vk-stage__layer vk-stage__layer--fx" data-depth="0.45">
+      <article class="vk-stage__win vk-stage__win--git">
+        <header><i></i><i></i><i></i><b>git · main</b></header>
+        <div class="vk-stage__win-body">
+          <p><em>commit</em> feat: ship A-Vickna</p>
+          <p><em>push</em> origin/main</p>
+          <p class="ok">✔ pipeline green</p>
+        </div>
+      </article>
+
+      <article class="vk-stage__win vk-stage__win--ide">
+        <header><i></i><i></i><i></i><b>company.core.ts</b></header>
+        <div class="vk-stage__win-body vk-stage__win-body--code">
+          <p><span class="k">const</span> brand = <span class="s">'A-Vickna'</span>;</p>
+          <p><span class="k">await</span> ship(products);</p>
+          <p class="ok">live · private-first<span class="caret"></span></p>
+        </div>
+      </article>
+
+      <div class="vk-stage__toast"><i>✓</i> Deployed · production</div>
+
+      <span class="vk-stage__chip" style="--d: 0s">Kindred</span>
+      <span class="vk-stage__chip vk-stage__chip--b" style="--d: -1.4s">BoreBro</span>
+      <span class="vk-stage__chip vk-stage__chip--c" style="--d: -2.6s">ToolArc</span>
+    </div>
+
+    <canvas class="vk-stage__dust" #dust aria-hidden="true"></canvas>
+  </div>
+
+  <div class="vk-stage__bar">
+    <span class="vk-stage__live"><i></i>Live workshop</span>
+    <span class="vk-stage__status">{{ statusLabel }}</span>
+    <span class="vk-stage__steps" aria-hidden="true">
+      <i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i>
+    </span>
+  </div>
+</div>

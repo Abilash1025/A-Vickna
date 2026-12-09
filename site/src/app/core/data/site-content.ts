@@ -19,32 +19,68 @@ export const TECH_MARQUEE = [
 
 export const ABOUT = {
   eyebrow: 'A-Vickna · Software company',
-  title: 'Company craft',
-  titleAccent: 'that ships',
-  sub: 'Private-first products and brand-true client software — scoped, built, and delivered under one company bar.',
+  title: 'The company Abilash runs',
+  titleAccent: '',
+  sub: 'Exclusive private-first products plus brand-true client systems — one craft bar.',
+  founder: {
+    name: 'Ravichandran Abilash',
+    aka: 'Vickna',
+    role: 'Founder · Engineer · Product builder',
+    base: 'Negombo, Sri Lanka',
+    dayJob:
+      'By day: production engineering at Omni-Health (web systems + robotics with URScript & ROS). By choice: he designs, builds, and ships everything under A-Vickna.',
+    portrait: '/brand/logos/abilash-portfolio.jpg',
+    companyMark: '/brand/logos/a-vickna.jpg',
+  },
+  leadOpen:
+    'A-Vickna is an independent software company — not a freelancing dump of side experiments. One craft bar covers discovery, design, engineering, deploy, and care.',
+  lead: [
+    'Own products are exclusive A-Vickna builds: Kindred, BoreBro, FlowPart, QRPIC, and ToolArc — private-first tools and experiences conceived, designed, and shipped by the company.',
+    'Client work is selected brand-true delivery for real businesses — printing, fitness, publishing, and more — with the same Angular-led stack and production standard as the product line.',
+  ],
+  company: {
+    title: 'What this company is for',
+    paragraphs: [
+      'A-Vickna ships software as a company — exclusive products and brand-true client systems, with Abilash owning discovery through deploy.',
+    ],
+  },
+  ownProducts: [
+    { name: 'Kindred', line: 'Signup-free kindness & letters across borders' },
+    { name: 'BoreBro', line: '61-game boredom desk for builders' },
+    { name: 'FlowPart', line: 'Local-only project intelligence' },
+    { name: 'QRPIC', line: 'Browser-only image ↔ QR pipelines' },
+    { name: 'ToolArc', line: '300 private-first browser tools' },
+  ],
+  tracks: [
+    {
+      title: 'Own products',
+      badge: 'Exclusive · A-Vickna',
+      text: 'Exclusive company products by Vickna.',
+    },
+    {
+      title: 'Client software',
+      badge: 'Brand-true builds',
+      text: 'Selected brand-true client delivery.',
+    },
+  ],
   body: [
-    'A-Vickna is a software company run by Vickna (Ravichandran Abilash) — shipping Angular products and full-stack client systems with NestJS, Laravel, Node.js, Firebase, and SQL/NoSQL.',
-    'By day: production engineering at Omni-Health, including robotics with URScript & ROS. By choice: A-Vickna products and select client builds that meet the same craft bar.',
+    'A-Vickna is a software company run by Vickna (Ravichandran Abilash).',
   ],
   panelBadge: 'Independent company delivery',
   panelTitleBefore: 'From brief to production — ',
   panelTitleAccent: 'company-built',
-  panelBody:
-    'We take product and client ideas from concept to production — Angular front-ends, NestJS & Laravel APIs, and Firebase, MySQL & NoSQL backends, scoped, built, and shipped as A-Vickna.',
+  panelBody: 'Concept to production under A-Vickna — save, build, test, deploy on one craft bar.',
   stats: [
-    { value: '5 products', label: 'Kindred · BoreBro · more' },
-    { value: 'End-to-end', label: 'Discovery → deploy' },
-    { value: 'Web + APIs', label: 'Full-stack builds' },
-    { value: '20+', label: 'Projects delivered' },
-    { value: 'Remote', label: 'Async collaboration' },
-    { value: 'Robotics', label: 'URScript · ROS' },
+    { value: '5', label: 'Own products' },
+    { value: 'Full-stack', label: 'Angular · NestJS · Laravel · Node' },
+    { value: '3', label: 'Client systems' },
   ],
   meta: [
     { label: 'Company', value: 'A-Vickna' },
     { label: 'Founder', value: 'Vickna · Abilash' },
     { label: 'Base', value: 'Negombo, Sri Lanka' },
-    { label: 'Focus', value: 'Products + client software' },
   ],
+  services: [],
   pillars: [
     {
       title: 'Web Applications',
@@ -66,50 +102,77 @@ export const ABOUT = {
   how: [
     {
       n: '01',
-      title: 'Build',
-      text: 'Angular front-ends on typed NestJS & Laravel APIs, data layer first.',
+      title: 'Discover',
+      text: 'Scope the problem, users, and constraints — product or client brief — before a line of UI.',
     },
     {
       n: '02',
-      title: 'Ship',
-      text: 'From brief to production — handover docs, deploys, ongoing support.',
+      title: 'Build',
+      text: 'Angular surfaces on typed NestJS & Laravel APIs, with the data layer designed first.',
     },
     {
       n: '03',
+      title: 'Ship',
+      text: 'Deploy to production with handover docs, monitoring hooks, and a clear support path.',
+    },
+    {
+      n: '04',
       title: 'Integrate',
-      text: 'Web systems wired to real robotics where the work demands it.',
+      text: 'Wire web systems to real robotics where the work demands URScript or ROS.',
     },
   ],
   roles: ['Software Company', 'Product Studio', 'Client Engineering', 'Robotics-aware'],
 };
 
+export const PRODUCTS_INTRO = {
+  eyebrow: 'Own products · Exclusive',
+  title: 'Five products. Built only by A-Vickna.',
+  lede: 'These are company-owned products — conceived, designed, and engineered by Vickna. Not client hand-me-downs. Not white-label shells. Exclusive A-Vickna development.',
+  note: 'Every product below ships under the A-Vickna privacy and craft bar: Angular-led where it fits, private-first defaults, and production-minded delivery.',
+};
+
+export const CLIENTS_INTRO = {
+  eyebrow: 'Client software',
+  title: 'Selected work for real businesses',
+  lede: 'Brand-true builds for printing, fitness, and publishing — separate from the exclusive product line, linked from About so you can jump straight to each engagement. Same craft bar as the company products.',
+};
+
 export const CLIENTS = [
   {
+    slug: 'ns-print',
     name: 'NS Print Mart',
     outcome: 'A press-true company site for Colombo printing.',
     kind: 'Client · Colombo · Printing',
     blurb:
-      'Premium printing company site — brand-first hero, press metaphor, finishes, quote flow. Angular + GSAP + Three production craft.',
+      'Premium printing company site — brand-first hero, press metaphor, finishes, and quote flow. Built as a production Angular experience with GSAP and Three craft — not a theme skin.',
+    detail:
+      'Client engagement: full company-site delivery for a Colombo print business. Focus on brand elevation, press-room metaphor, and a path from browse → quote.',
     href: '#coming-soon',
     image: '/media/products/nsprint/hero.png',
     tags: ['Angular', 'GSAP', 'Three.js', 'Client'],
   },
   {
+    slug: 'zidfit',
     name: 'ZidFit',
     outcome: 'A live trainer platform for a Dubai fitness brand.',
     kind: 'Client · Dubai · Fitness',
     blurb:
       'Gym trainer platform with programs, trainer profiles, and booking flows for a Dubai fitness brand. Live at zidfit.com.',
+    detail:
+      'Client engagement: productized fitness web for trainers and members — profiles, programs, and booking under a brand-true Dubai fitness identity.',
     href: 'https://zidfit.com',
     image: '/media/portfolio/zidfit.png',
     tags: ['Angular', 'Client', 'Live'],
   },
   {
+    slug: 'script-art-house',
     name: 'Script Art House',
     outcome: 'Author services, live from draft to shelf.',
     kind: 'Client · Publishing',
     blurb:
       'Author services from draft to shelf — KDP, Ingram, cover, interior, discovery. Angular + Firebase. Live at scriptarthouse.com.',
+    detail:
+      'Client engagement: publishing services platform for authors — discovery through production paths, with Angular front end and Firebase backend.',
     href: 'https://scriptarthouse.com/',
     image: '/media/portfolio/script-art-house.png',
     tags: ['Angular', 'Firebase', 'Live'],
@@ -154,10 +217,13 @@ export const WORKSHOP_REELS = [
 ];
 
 export const ORIGIN = {
+  eyebrow: 'Why Vickna',
   title: 'Abilash for the world. Vickna for the company.',
   paragraphs: [
     'When I was born, my mom had two names ready — Abilasha if I was a girl, Vickna Sagar if I was a boy. The nurses asked for the certificate name too fast. She panicked and wrote Abilash.',
-    'Abilash remains the day-job and portfolio name. A-Vickna is the software company identity — products and client work under the name that almost was.',
+    'Abilash is the name on the birth certificate and the day-job / portfolio identity — the person clients and colleagues already know. Vickna was the name she almost gave him. A-Vickna is the company built under that second name.',
+    'Opening the company under Vickna was intentional. Personal portfolio sites hold experiments and biography. A company needs a seal, a product line, a client delivery promise, and a place those things can grow without confusing “me” with “the studio.”',
+    'Abilash remains the engineer people meet. Vickna ships as A-Vickna — five exclusive products, selected client systems, and a craft bar that does not bend for speed alone.',
   ],
 };
 
@@ -166,4 +232,14 @@ export const CONTACT = {
   whatsapp: '94766507473',
   linkedin: 'https://linkedin.com/in/ravichandran-abilash-b25b641b1',
   github: 'https://github.com/Abilash1025',
+  eyebrow: 'Contact',
+  title: 'Start a software project with A-Vickna',
+  lede: 'Own-product collaboration, brand-true client sites, Angular systems, APIs, or robotics-aware builds. Messages open WhatsApp with Abilash.',
+  offerings: [
+    'New product scoped and built under A-Vickna',
+    'Company / marketing site with real craft',
+    'NestJS · Laravel · Node API work',
+    'Private-first tool or dashboard',
+    'Robotics-aware web + URScript / ROS',
+  ],
 };

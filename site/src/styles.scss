@@ -1,10 +1,12 @@
 @use 'styles/tokens';
 
-@import '@fontsource-variable/syne/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
 @import '@fontsource-variable/geist/wght.css';
 @import '@fontsource/geist-mono/400.css';
 @import '@fontsource/geist-mono/500.css';
 @import 'animate.css';
+@import 'aos/dist/aos.css';
+@import 'open-props/easings.min.css';
 
 *,
 *::before,
@@ -63,9 +65,9 @@ h2,
 h3,
 h4 {
   font-family: var(--vk-font-display);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   margin: 0;
 }
 
@@ -153,6 +155,8 @@ p {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  width: 56px;
+  height: 56px;
   padding: 0.35rem;
   border-radius: 14px;
   background: var(--vk-white);
@@ -164,11 +168,13 @@ p {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 10px;
 }
 
 .vk-mark--lg {
+  width: 76px;
+  height: 76px;
   padding: 0.45rem;
   border-radius: 18px;
   box-shadow: var(--vk-elev-2);
@@ -179,6 +185,8 @@ p {
 }
 
 .vk-mark--sm {
+  width: 44px;
+  height: 44px;
   padding: 0.28rem;
   border-radius: 12px;
   box-shadow: var(--vk-shadow-xs);
@@ -188,37 +196,94 @@ p {
   border-radius: 8px;
 }
 
-/* NS Print–style section opener */
+/* Shared section opener — used by Products, Clients, Contact, Workshop, etc. */
+.section-intro,
+.vk-head-split {
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.4rem);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.section-intro__eyebrow,
+.vk-head-split .vk-eyebrow,
+.vk-eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vk-accent);
+}
+
+.section-intro__grid,
 .vk-head-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
   align-items: end;
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-  padding: 1.15rem 1.35rem;
-  border-radius: var(--vk-radius-lg);
-  background: var(--vk-white);
-  border: 1px solid var(--vk-line);
-  box-shadow: var(--vk-elev-1);
+}
+
+.section-intro__grid {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--vk-line);
+}
+
+.vk-head-split {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--vk-line);
+}
+
+.section-intro__title,
+.vk-head-split__main h2,
+.section-intro h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  max-width: 22ch;
 }
 
 .vk-head-split__main h2 {
-  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-  margin: 0.4rem 0 0;
-  max-width: 16ch;
-  letter-spacing: -0.045em;
+  margin: 0;
 }
 
-.vk-head-split__side {
-  max-width: 36rem;
-}
-
+.section-intro__lede,
 .vk-head-split__side .vk-lede,
 .vk-head-split__side p {
   margin: 0;
   color: var(--vk-ink-soft);
-  font-size: clamp(1rem, 1.4vw, 1.1rem);
+  font-size: clamp(0.98rem, 1.35vw, 1.08rem);
   line-height: 1.65;
+  max-width: 42ch;
+  padding-bottom: 0.15rem;
+}
+
+.vk-head-split__side {
+  max-width: none;
+}
+
+.section-intro__note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin: 1rem 0 0;
+  color: var(--vk-ink-soft);
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.section-intro__note-label {
+  font-family: var(--vk-font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vk-accent);
+  white-space: nowrap;
 }
 
 /* Elevated white surfaces */
@@ -248,9 +313,23 @@ p {
 }
 
 @media (max-width: 820px) {
-  .vk-head-split {
+  .section-intro__grid,
+  .vk-head-split,
+  .section-intro__note {
     grid-template-columns: 1fr;
     align-items: start;
+  }
+
+  .section-intro__title,
+  .vk-head-split__main h2,
+  .section-intro h2 {
+    max-width: none;
+  }
+
+  .section-intro__lede,
+  .vk-head-split__side .vk-lede,
+  .vk-head-split__side p {
+    max-width: none;
   }
 }
 

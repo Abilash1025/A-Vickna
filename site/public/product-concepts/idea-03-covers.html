@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Idea 03 · Magazine cover deck</title>
+    <link rel="stylesheet" href="./concepts.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      .stage {
+        min-height: calc(100vh - 52px);
+        display: grid;
+        place-items: center;
+        padding: 2rem 1rem 3rem;
+      }
+      .pile {
+        position: relative;
+        width: min(360px, 88vw);
+        height: 520px;
+      }
+      .cover {
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #111;
+        color: #fff;
+        box-shadow: 0 24px 50px rgba(12, 22, 18, 0.28);
+        cursor: pointer;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cover .art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.55;
+      }
+      .cover .ink {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        padding: 1.25rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.72));
+      }
+      .cover .issue {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+      .cover h2 {
+        font-size: clamp(2.4rem, 8vw, 3.4rem);
+        margin: 0.35rem 0 0.5rem;
+      }
+      .cover .tag {
+        font-size: 1.05rem;
+        font-weight: 700;
+        max-width: 16ch;
+      }
+      .cover ul {
+        margin-top: auto;
+        padding-left: 1.1rem;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+      .cover .exc {
+        margin-top: 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #9fe0c4;
+      }
+      .hint {
+        margin-top: 1.25rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="back">
+      <a href="./index.html">← All ideas</a>
+      <strong>Idea 03 · Magazine covers</strong>
+    </div>
+    <section class="stage">
+      <div>
+        <p class="eyebrow" style="text-align: center">Own products · Exclusive</p>
+        <h1 style="text-align: center; margin-bottom: 1.25rem; font-size: 1.8rem">Product issues</h1>
+        <div class="pile" id="pile"></div>
+        <p class="hint">Click the front cover to cycle · real product lines</p>
+      </div>
+    </section>
+    <script src="./products.js"></script>
+    <script>
+      const pile = document.getElementById('pile');
+      let order = window.VK_PRODUCTS.map((_, i) => i);
+
+      function render() {
+        pile.innerHTML = '';
+        order.forEach((pi, depth) => {
+          const p = window.VK_PRODUCTS[pi];
+          const cover = document.createElement('article');
+          cover.className = 'cover';
+          const fan = (depth - (order.length - 1) / 2) * 7;
+          cover.style.zIndex = String(100 - depth);
+          cover.style.transform = `translate(${depth * 10}px, ${depth * 8}px) rotate(${fan}deg)`;
+          cover.innerHTML = `
+            <img class="art" src="${p.image}" alt="" />
+            <div class="ink">
+              <span class="issue">A-Vickna · Issue 0${pi + 1}</span>
+              <h2>${p.name}</h2>
+              <p class="tag">${p.tagline}</p>
+              <ul>${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+              <span class="exc">${p.exclusive}</span>
+            </div>`;
+          if (depth === 0) {
+            cover.onclick = () => {
+              order = [...order.slice(1), order[0]];
+              render();
+            };
+          }
+          pile.appendChild(cover);
+        });
+      }
+      render();
+    </script>
+  </body>
+</html>

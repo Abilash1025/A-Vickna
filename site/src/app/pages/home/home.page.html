@@ -1,4 +1,4 @@
-<!-- HERO · brand + one idea + one visual -->
+<!-- HERO · previous video visual (workshop untouched below) -->
 <section class="hero" id="top">
   <div class="vk-wrap hero__inner">
     <div class="hero__text" #heroText>
@@ -12,8 +12,8 @@
       <h1 class="hero__title">Software that ships.</h1>
 
       <p class="hero__desc">
-        A software company building private-first Angular products and brand-true client systems —
-        NestJS, Laravel, Node.js, and robotics-aware work with URScript &amp; ROS.
+        A software company by Vickna (Ravichandran Abilash) — exclusive private-first products and
+        brand-true client systems with Angular, NestJS, Laravel, Node.js, and robotics-aware work.
       </p>
 
       <div class="hero__actions">
@@ -30,170 +30,272 @@
         loop
         playsinline
         preload="metadata"
-        poster="/media/robot-still.jpg"
+        poster="/media/hero-still.jpg"
       >
-        <source src="/media/robot-loop.mp4" type="video/mp4" />
+        <source src="/media/hero-loop.mp4" type="video/mp4" />
       </video>
     </div>
   </div>
 </section>
 
-<!-- ABOUT · NS head-split + elev board -->
-<section class="section about" id="about">
+<!-- ABOUT -->
+<section class="section about" id="about" data-aos="fade-up">
   <div class="vk-wrap">
-    <header class="vk-head-split about__head">
-      <div class="vk-head-split__main">
-        <p class="vk-eyebrow">{{ about.eyebrow }}</p>
-        <h2>{{ about.title }} {{ about.titleAccent }}</h2>
-      </div>
-      <div class="vk-head-split__side">
-        <p class="vk-lede">{{ about.sub }}</p>
+    <header class="section-intro">
+      <p class="section-intro__eyebrow">{{ about.eyebrow }}</p>
+      <div class="section-intro__grid">
+        <h2 class="section-intro__title">{{ about.title }}</h2>
+        <p class="section-intro__lede">{{ about.sub }}</p>
       </div>
     </header>
 
-    <div class="pl vk-elev vk-elev--lg">
-      <div class="pl__top">
-        <div class="pl__copy">
-          <span class="pl__badge"><i></i> {{ about.panelBadge }}</span>
-          <h3>{{ about.panelTitleBefore }}{{ about.panelTitleAccent }}</h3>
-          <p>{{ about.panelBody }}</p>
-        </div>
-        <ul class="pl__stats">
-          @for (s of about.stats; track s.value) {
-            <li>
-              <b>{{ s.value }}</b>
-              <span>{{ s.label }}</span>
-            </li>
-          }
-        </ul>
-      </div>
-
-      <div class="pl__pipeline" aria-hidden="true">
-        <div class="pl__code">
-          <div class="pl__bar"><span></span><span></span><span></span><b>ship.component.ts</b></div>
-          <pre><span class="k">&#64;Component</span>(&#123;
-  selector: <span class="s">'vk-product'</span>,
-  standalone: <span class="n">true</span>,
-&#125;)
-<span class="k">export class</span> <span class="f">ProductPage</span> &#123;
-  <span class="k">readonly</span> status = <span class="s">'production'</span>;
-&#125;</pre>
-        </div>
-        <div class="pl__mid">
-          <span>save</span>
-          <span>build</span>
-          <span>test</span>
-          <span>deploy</span>
-          <i></i>
-        </div>
-        <div class="pl__browser">
-          <div class="pl__bar">
-            <span></span><span></span><span></span>
-            <em>a-vickna.com</em>
-            <u>LIVE</u>
-          </div>
-          <div class="pl__page">
-            <div class="pl__nav"><i></i><b></b><b></b><b></b><u></u></div>
-            <div class="pl__hero"><b></b><b></b><u></u></div>
-            <div class="pl__cards"><div></div><div></div><div></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pillars">
-      @for (p of about.pillars; track p.title) {
-        <article class="pillar vk-elev vk-elev--lift">
-          <h4>{{ p.title }}</h4>
-          <p>{{ p.text }}</p>
-        </article>
-      }
-    </div>
-
-    <div class="about__id vk-elev vk-elev--lg">
-      <div class="about__pair">
-        <div class="about__entity">
-          <span class="vk-mark">
-            <img src="/brand/logos/a-vickna.jpg" width="44" height="44" alt="" />
+    <article class="about-card">
+      <div class="about-card__top">
+        <div class="about-card__marks">
+          <span class="vk-mark about-card__mark">
+            <img [src]="about.founder.companyMark" width="120" height="120" alt="A-Vickna" />
           </span>
-          <div>
-            <em>{{ about.meta[0].label }}</em>
-            <strong>{{ about.meta[0].value }}</strong>
+          <span class="about-card__join" aria-hidden="true"></span>
+          <span class="vk-mark about-card__mark">
+            <img [src]="about.founder.portrait" width="120" height="120" alt="Abilash" />
+          </span>
+        </div>
+        <div class="about-card__intro">
+          <div class="about-card__copy">
+            <article class="about-card__block about-card__block--company">
+              <p class="about-card__block-label">Company</p>
+              <p>
+                Founded by <strong>{{ about.founder.name }}</strong> ({{ about.founder.aka }}) ·
+                {{ about.founder.base }}. {{ about.leadOpen }}
+              </p>
+            </article>
+            <article class="about-card__block about-card__block--products">
+              <p class="about-card__block-label">Own products</p>
+              <p>{{ about.lead[0] }}</p>
+            </article>
+            <article class="about-card__block about-card__block--clients">
+              <p class="about-card__block-label">Client work</p>
+              <p>{{ about.lead[1] }}</p>
+            </article>
           </div>
         </div>
-        <span class="about__join" aria-hidden="true"></span>
-        <div class="about__entity">
-          <span class="vk-mark">
-            <img src="/brand/logos/abilash-portfolio.jpg" width="44" height="44" alt="" />
-          </span>
-          <div>
-            <em>{{ about.meta[1].label }}</em>
-            <strong>{{ about.meta[1].value }}</strong>
+
+        <div class="about-card__clients">
+          <p class="about-card__clients-label">Client work</p>
+          <div class="about-card__clients-grid">
+            @for (c of clients; track c.slug) {
+              <a class="about-card__client" [href]="'#client-' + c.slug">
+                <img [src]="c.image" width="48" height="36" [alt]="" />
+                <div>
+                  <strong>{{ c.name }}</strong>
+                  <span>{{ c.kind }}</span>
+                </div>
+              </a>
+            }
           </div>
         </div>
       </div>
-      <div class="about__facts">
-        @for (m of about.meta; track m.label; let i = $index) {
-          @if (i > 1) {
-            <div class="about__fact">
-              <em>{{ m.label }}</em>
-              <span>{{ m.value }}</span>
+
+      <div class="pl" data-aos="fade-up">
+        <div class="pl__top">
+          <div class="pl__copy">
+            <h3>{{ about.panelTitleBefore }}<em>{{ about.panelTitleAccent }}</em></h3>
+            <p>{{ about.panelBody }}</p>
+          </div>
+          <ul class="pl__stats">
+            @for (s of about.stats; track s.label) {
+              <li>
+                <b>{{ s.value }}</b>
+                <span>{{ s.label }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <div class="pl__pipeline">
+          <div class="pl__code">
+            <div class="pl__bar"><span></span><span></span><span></span><b>ship.component.ts</b></div>
+            <pre
+              class="pl__typed"
+              [class.is-done]="codeTypingDone()"
+              #codeTyped
+              aria-label="Typing demo of ship.component.ts"
+            ><span class="pl__typed-text" [innerHTML]="typedHtml()"></span><span class="pl__caret" aria-hidden="true"></span></pre>
+          </div>
+
+          <div class="pl__mid" aria-hidden="true">
+            <span>save</span>
+            <span>build</span>
+            <span>test</span>
+            <span>deploy</span>
+            <i></i>
+          </div>
+
+          <div class="pl__out">
+            <div class="pl__bar">
+              <span></span><span></span><span></span>
+              <em>output · own products</em>
+              <u>LIVE</u>
             </div>
-          }
-        }
+            <div class="pl__out-body">
+              <p class="pl__lane-note">Exclusive A-Vickna builds — click to jump</p>
+              <div class="pl__products">
+                @for (p of products; track p.slug; let i = $index) {
+                  @if (i < visibleProductCount()) {
+                    <a class="pl__product" [href]="'#product-' + p.slug">
+                      <img [src]="p.logo" width="28" height="28" [alt]="" />
+                      <strong>{{ p.name }}</strong>
+                    </a>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
-<!-- PRODUCTS · stacked editorial cases -->
+<!-- PRODUCTS · equal-height chapters · desktop + mobile frames -->
 <section class="section products" id="products">
   <div class="vk-wrap">
-    <header class="vk-head-split products__head">
-      <div class="vk-head-split__main">
-        <p class="vk-eyebrow">Products</p>
-        <h2>Five products. One company.</h2>
+    <header class="section-intro" data-aos="fade-up">
+      <p class="section-intro__eyebrow">{{ productsIntro.eyebrow }}</p>
+      <div class="section-intro__grid">
+        <h2 class="section-intro__title">{{ productsIntro.title }}</h2>
+        <p class="section-intro__lede">{{ productsIntro.lede }}</p>
       </div>
-      <div class="vk-head-split__side">
-        <p class="vk-lede">Live product interfaces — real screens from the builds we ship.</p>
-      </div>
+      <p class="section-intro__note">
+        <span class="section-intro__note-label">Craft bar</span>
+        <span>{{ productsIntro.note }}</span>
+      </p>
     </header>
   </div>
 
   <div class="product-list vk-wrap">
     @for (p of products; track p.slug; let i = $index) {
-      <article class="pcase" [style.--accent]="p.accent" [class.pcase--flip]="i % 2 === 1">
-        <div class="pcase__shot">
-          <div class="pcase__chrome">
-            <span></span><span></span><span></span>
-            <b>{{ p.name }}</b>
-          </div>
-          <img [src]="p.image" [alt]="p.name + ' interface'" loading="lazy" />
-        </div>
+      <article
+        class="pcase"
+        [attr.id]="'product-' + p.slug"
+        [class.pcase--flip]="i % 2 === 1"
+        [style.--accent]="p.accent"
+        [style.--surface]="p.surface"
+        data-aos="fade-up"
+      >
         <div class="pcase__copy">
-          <span class="vk-mark pcase__logo">
-            <img [src]="p.logo" width="44" height="44" [alt]="p.name" />
-          </span>
-          <h3>{{ p.name }}</h3>
+          <div class="pcase__identity">
+            <span class="vk-mark pcase__logo">
+              <img [src]="p.logo" width="36" height="36" [alt]="p.name + ' logo'" />
+            </span>
+            <div class="pcase__identity-text">
+              <p class="pcase__exclusive">Exclusive development by A-Vickna</p>
+              <h3>{{ p.name }}</h3>
+            </div>
+          </div>
           <p class="pcase__tag">{{ p.tagline }}</p>
           <p class="pcase__blurb">{{ p.blurb }}</p>
-          <ul class="pcase__features">
-            @for (f of p.features.slice(0, 3); track f) {
-              <li>{{ f }}</li>
+
+          <div class="pcase__catch">
+            @for (c of p.catchy; track c.text) {
+              <span [style.--chip]="c.color">{{ c.text }}</span>
             }
-          </ul>
-          <a class="vk-link" [href]="p.href">Open app (soon)</a>
+          </div>
+
+          <div class="pcase__icons">
+            @for (h of p.highlights; track h.label) {
+              <div class="pcase__feat" [style.--chip]="h.color">
+                <span class="pcase__glyph" aria-hidden="true">
+                  @switch (h.icon) {
+                    @case ('mail') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                    }
+                    @case ('heart') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg>
+                    }
+                    @case ('globe') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                    }
+                    @case ('game') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="12" rx="3"/><path d="M8 13h4M10 11v4M16 12h.01M18 14h.01"/></svg>
+                    }
+                    @case ('spark') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+                    }
+                    @case ('chart') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 16V10M12 16V7M16 16v-5"/></svg>
+                    }
+                    @case ('map') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 7v13l6-3 6 3 6-3V4l-6 3-6-3z"/><path d="M9 4v13M15 7v13"/></svg>
+                    }
+                    @case ('lock') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                    }
+                    @case ('qr') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3M20 14v6h-6"/></svg>
+                    }
+                    @case ('zip') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M10 12h.01M10 15h.01M10 18h.01"/></svg>
+                    }
+                    @case ('tool') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>
+                    }
+                    @case ('kit') {
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    }
+                  }
+                </span>
+                <strong>{{ h.label }}</strong>
+              </div>
+            }
+          </div>
+
+          <a class="pcase__cta" [href]="p.href" [attr.target]="p.href.startsWith('http') ? '_blank' : null" rel="noopener">Visit</a>
+        </div>
+
+        <div class="pcase__frames">
+          <div class="frame frame--desk">
+            <div class="frame__chrome" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <b>{{ p.name }}</b>
+            </div>
+            <div class="frame__screen">
+              <img [src]="p.imageDesktop" [alt]="p.name + ' desktop'" loading="lazy" />
+            </div>
+          </div>
+          <div class="frame frame--phone">
+            <span class="frame__btn frame__btn--silent" aria-hidden="true"></span>
+            <span class="frame__btn frame__btn--vol-up" aria-hidden="true"></span>
+            <span class="frame__btn frame__btn--vol-down" aria-hidden="true"></span>
+            <span class="frame__btn frame__btn--power" aria-hidden="true"></span>
+            <div class="frame__bezel">
+              <div class="frame__island" aria-hidden="true">
+                <span class="frame__lens"></span>
+              </div>
+              <div class="frame__screen">
+                <img [src]="p.imageMobile" [alt]="p.name + ' mobile'" loading="lazy" />
+                <span class="frame__home" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
     }
   </div>
 </section>
 
-<!-- WORKSHOP REEL — keep -->
+<!-- WORKSHOP REEL — keep structure -->
 <section class="section reel" id="workshop">
   <div class="vk-wrap">
-    <p class="vk-eyebrow">Workshop reel</p>
-    <h2>Built at night. Shipped for real.</h2>
+    <header class="section-intro" data-aos="fade-up">
+      <p class="section-intro__eyebrow">Workshop reel</p>
+      <div class="section-intro__grid">
+        <h2 class="section-intro__title">Built at night. Shipped for real.</h2>
+        <p class="section-intro__lede">
+          Desk clips from the build loop — sketch, think, code, polish, night grind, and ship.
+        </p>
+      </div>
+    </header>
     <div class="reel-grid">
       @for (r of reels; track r.caption) {
         <figure
@@ -214,35 +316,42 @@
   </div>
 </section>
 
-<!-- CLIENTS · portfolio r2-pj energy -->
+<!-- CLIENTS -->
 <section class="section clients" id="clients">
   <div class="vk-wrap">
-    <header class="vk-head-split clients__head">
-      <div class="vk-head-split__main">
-        <p class="vk-eyebrow">Client software</p>
-        <h2>Selected work for real businesses</h2>
-      </div>
-      <div class="vk-head-split__side">
-        <p class="vk-lede">Brand-true builds for printing, fitness, and publishing.</p>
+    <header class="section-intro" data-aos="fade-up">
+      <p class="section-intro__eyebrow">{{ clientsIntro.eyebrow }}</p>
+      <div class="section-intro__grid">
+        <h2 class="section-intro__title">{{ clientsIntro.title }}</h2>
+        <p class="section-intro__lede">{{ clientsIntro.lede }}</p>
       </div>
     </header>
   </div>
 
   <div class="client-grid vk-wrap">
-    @for (c of clients; track c.name) {
+    @for (c of clients; track c.slug; let i = $index) {
       <a
         class="ccase"
+        [class.ccase--feature]="i === 0"
+        [class.ccase--fit]="c.slug === 'script-art-house'"
+        [attr.id]="'client-' + c.slug"
         [href]="c.href"
         [attr.target]="c.href.startsWith('http') ? '_blank' : null"
         rel="noopener"
+        data-aos="fade-up"
       >
         <div class="ccase__im">
           <img [src]="c.image" [alt]="c.name" loading="lazy" />
+          <span class="ccase__badge">{{ c.kind }}</span>
         </div>
         <div class="ccase__tx">
-          <span class="k">{{ c.kind }}</span>
-          <h3>{{ c.name }}</h3>
+          <div class="ccase__meta">
+            <span class="ccase__idx">0{{ i + 1 }}</span>
+            <h3>{{ c.name }}</h3>
+          </div>
+          <p class="ccase__outcome">{{ c.outcome }}</p>
           <p>{{ c.blurb }}</p>
+          <p class="ccase__detail">{{ c.detail }}</p>
           <div class="ccase__foot">
             <div class="tags">
               @for (t of c.tags; track t) {
@@ -257,65 +366,85 @@
   </div>
 </section>
 
-<!-- ORIGIN · elev essay -->
+<!-- ORIGIN -->
 <section class="section origin" id="origin">
-  <div class="vk-wrap origin__grid vk-elev vk-elev--lg">
-    <div class="origin__seal">
-      <span class="vk-mark vk-mark--lg">
-        <img src="/brand/logos/a-vickna.jpg" width="96" height="96" alt="" />
-      </span>
-      <span>Origin</span>
-    </div>
-    <div class="origin__copy">
-      <p class="vk-eyebrow">Why Vickna</p>
-      <h2>{{ origin.title }}</h2>
-      @for (p of origin.paragraphs; track p; let i = $index) {
-        <p [class.origin__quote]="i === 0">{{ p }}</p>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT · ruled directory + boarding-pass form -->
-<section class="section contact" id="contact">
   <div class="vk-wrap">
-    <header class="vk-head-split contact__head">
-      <div class="vk-head-split__main">
-        <p class="vk-eyebrow">Contact</p>
-        <h2>Start a software project</h2>
-      </div>
-      <div class="vk-head-split__side">
-        <p class="vk-lede">
-          Products, client sites, Angular systems, or robotics-aware builds. Message opens WhatsApp.
+    <header class="section-intro" data-aos="fade-up">
+      <p class="section-intro__eyebrow">{{ origin.eyebrow }}</p>
+      <div class="section-intro__grid">
+        <h2 class="section-intro__title">{{ origin.title }}</h2>
+        <p class="section-intro__lede">
+          The almost-name that became the company seal — and why Abilash and Vickna both stay.
         </p>
       </div>
     </header>
 
-    <div class="contact__inner">
-      <dl class="contact__dir">
-        <div class="contact__row">
-          <dt>Email</dt>
-          <dd><a [href]="mailStudio()">{{ contact.email }}</a></dd>
-        </div>
-        <div class="contact__row">
-          <dt>WhatsApp</dt>
-          <dd><a [href]="whatsappLink()">+94 76 650 7473</a></dd>
-        </div>
-        <div class="contact__row">
-          <dt>LinkedIn</dt>
-          <dd>
-            <a [href]="contact.linkedin" target="_blank" rel="noopener">ravichandran-abilash</a>
-          </dd>
-        </div>
-        <div class="contact__row">
-          <dt>GitHub</dt>
-          <dd>
-            <a [href]="contact.github" target="_blank" rel="noopener">Abilash1025</a>
-          </dd>
-        </div>
-      </dl>
+    <div class="origin__board vk-elev vk-elev--lg" data-aos="fade-up">
+      <div class="origin__seal">
+        <span class="vk-mark vk-mark--lg">
+          <img src="/brand/logos/a-vickna.jpg" width="96" height="96" alt="" />
+        </span>
+        <span class="vk-mark">
+          <img src="/brand/logos/abilash-portfolio.jpg" width="56" height="56" alt="" />
+        </span>
+        <span class="origin__seal-label">Origin</span>
+      </div>
+      <div class="origin__copy">
+        @for (p of origin.paragraphs; track p; let i = $index) {
+          <p [class.origin__quote]="i === 0">{{ p }}</p>
+        }
+      </div>
+    </div>
+  </div>
+</section>
 
-      <form class="contact__pass" (submit)="sendWhatsApp($event)">
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="vk-wrap">
+    <header class="section-intro" data-aos="fade-up">
+      <p class="section-intro__eyebrow">{{ contact.eyebrow }}</p>
+      <div class="section-intro__grid">
+        <h2 class="section-intro__title">{{ contact.title }}</h2>
+        <p class="section-intro__lede">{{ contact.lede }}</p>
+      </div>
+    </header>
+
+    <div class="contact__inner">
+      <div class="contact__aside">
+        <dl class="contact__dir vk-elev">
+          <div class="contact__row">
+            <dt>Email</dt>
+            <dd><a [href]="mailStudio()">{{ contact.email }}</a></dd>
+          </div>
+          <div class="contact__row">
+            <dt>WhatsApp</dt>
+            <dd><a [href]="whatsappLink()">+94 76 650 7473</a></dd>
+          </div>
+          <div class="contact__row">
+            <dt>LinkedIn</dt>
+            <dd>
+              <a [href]="contact.linkedin" target="_blank" rel="noopener">ravichandran-abilash</a>
+            </dd>
+          </div>
+          <div class="contact__row">
+            <dt>GitHub</dt>
+            <dd>
+              <a [href]="contact.github" target="_blank" rel="noopener">Abilash1025</a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="contact__offer vk-elev">
+          <p class="vk-eyebrow">Ask about</p>
+          <ul>
+            @for (o of contact.offerings; track o) {
+              <li>{{ o }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <form class="contact__pass vk-elev vk-elev--lg" (submit)="sendWhatsApp($event)" data-aos="fade-up">
         <div class="contact__pass-top">
           <span class="contact__air">A-Vickna</span>
           <span class="contact__no">Brief intake</span>
@@ -331,7 +460,13 @@
         </label>
         <label>
           <span>Message</span>
-          <textarea name="message" rows="4" [(ngModel)]="formMessage" required placeholder="What are we shipping?"></textarea>
+          <textarea
+            name="message"
+            rows="5"
+            [(ngModel)]="formMessage"
+            required
+            placeholder="Product, client site, API, or robotics-aware build — what are we shipping?"
+          ></textarea>
         </label>
         <button class="vk-btn vk-btn--primary" type="submit" data-magnetic>Send on WhatsApp</button>
         <a class="contact__alt" [href]="mailStudio()">Or book by email · 15–20 min</a>

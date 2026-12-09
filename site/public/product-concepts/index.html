@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A-Vickna · 5 product section concepts</title>
+    <link rel="stylesheet" href="./concepts.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        background:
+          radial-gradient(ellipse 60% 40% at 90% 0%, rgba(47, 93, 80, 0.08), transparent 55%),
+          var(--soft);
+      }
+      .hero {
+        padding: 2.5rem 0 1.5rem;
+      }
+      .hero h1 {
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        max-width: 16ch;
+        margin-bottom: 0.75rem;
+      }
+      .hero p {
+        max-width: 42rem;
+        color: var(--ink-soft);
+        margin: 0 0 0.5rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        padding-bottom: 3rem;
+      }
+      .idea {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 0;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: var(--elev);
+      }
+      .idea__preview {
+        min-height: 280px;
+        background: #101814;
+        position: relative;
+        overflow: hidden;
+      }
+      .idea__preview iframe {
+        width: 160%;
+        height: 160%;
+        border: 0;
+        transform: scale(0.625);
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+      .idea__copy {
+        padding: 1.4rem 1.35rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .idea__copy h2 {
+        font-size: 1.35rem;
+      }
+      .idea__copy p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      .idea__insp {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .idea__cta {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        width: fit-content;
+      }
+      .idea__cta:hover {
+        background: #23483e;
+      }
+      @media (max-width: 860px) {
+        .idea {
+          grid-template-columns: 1fr;
+        }
+        .idea__preview {
+          min-height: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="back">
+      <a href="/#products">← Back to site</a>
+      <span>Pick one concept · then we wire it into the live Products section</span>
+    </div>
+
+    <header class="hero wrap">
+      <p class="eyebrow">Decision board · Products</p>
+      <h1>Five product-section ideas</h1>
+      <p>
+        Inspired by CodePen patterns (scroll stacks, flip decks, rails, sticky cases, orbit
+        bentos) — rebuilt with real A-Vickna product content, white canvas, and green craft.
+        Open each full idea, then tell me which number to ship.
+      </p>
+    </header>
+
+    <div class="grid wrap">
+      <article class="idea">
+        <div class="idea__preview">
+          <iframe src="./idea-01-stack.html" title="Idea 1 preview" loading="lazy"></iframe>
+        </div>
+        <div class="idea__copy">
+          <p class="eyebrow">Idea 01</p>
+          <h2>3D scroll card stack</h2>
+          <p>
+            Products fan in a stacked deck; scroll or arrows bring the next exclusive build forward
+            with depth. Great for “five products, one company.”
+          </p>
+          <p class="idea__insp">Inspired by CodePen scroll-driven card stacks / GSAP flip decks</p>
+          <a class="idea__cta" href="./idea-01-stack.html">Open Idea 01</a>
+        </div>
+      </article>
+
+      <article class="idea">
+        <div class="idea__preview">
+          <iframe src="./idea-02-rail.html" title="Idea 2 preview" loading="lazy"></iframe>
+        </div>
+        <div class="idea__copy">
+          <p class="eyebrow">Idea 02</p>
+          <h2>Horizontal film rail</h2>
+          <p>
+            A cinema rail of product panels — drag/scroll sideways. Each panel shows shot + exclusive
+            badge + real tagline.
+          </p>
+          <p class="idea__insp">Inspired by CodePen film strips / snap carousels</p>
+          <a class="idea__cta" href="./idea-02-rail.html">Open Idea 02</a>
+        </div>
+      </article>
+
+      <article class="idea">
+        <div class="idea__preview">
+          <iframe src="./idea-03-covers.html" title="Idea 3 preview" loading="lazy"></iframe>
+        </div>
+        <div class="idea__copy">
+          <p class="eyebrow">Idea 03</p>
+          <h2>Magazine cover deck</h2>
+          <p>
+            Each product as an editorial “issue” cover — masthead, exclusive strip, feature lines.
+            Click to throw the cover to the back.
+          </p>
+          <p class="idea__insp">Inspired by CodePen / Built-for-Motion magazine cover stacks</p>
+          <a class="idea__cta" href="./idea-03-covers.html">Open Idea 03</a>
+        </div>
+      </article>
+
+      <article class="idea">
+        <div class="idea__preview">
+          <iframe src="./idea-04-sticky.html" title="Idea 4 preview" loading="lazy"></iframe>
+        </div>
+        <div class="idea__copy">
+          <p class="eyebrow">Idea 04</p>
+          <h2>Sticky pin cases</h2>
+          <p>
+            Copy sticks while product shots pin and swap — long-form exclusive storytelling per
+            product. Closest to a premium case study rhythm.
+          </p>
+          <p class="idea__insp">Inspired by sticky product showcases + GSAP ScrollTrigger pins</p>
+          <a class="idea__cta" href="./idea-04-sticky.html">Open Idea 04</a>
+        </div>
+      </article>
+
+      <article class="idea">
+        <div class="idea__preview">
+          <iframe src="./idea-05-orbit.html" title="Idea 5 preview" loading="lazy"></iframe>
+        </div>
+        <div class="idea__copy">
+          <p class="eyebrow">Idea 05</p>
+          <h2>Orbit bento stage</h2>
+          <p>
+            One active product center-stage; the other four orbit as tiles. Click a tile to promote
+            it. Playful, product-catalog energy.
+          </p>
+          <p class="idea__insp">Inspired by CodePen bento / floating card fans</p>
+          <a class="idea__cta" href="./idea-05-orbit.html">Open Idea 05</a>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Idea 02 · Horizontal film rail</title>
+    <link rel="stylesheet" href="./concepts.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      .head {
+        padding: 2rem 0 1rem;
+      }
+      .head h1 {
+        font-size: clamp(1.6rem, 3vw, 2.3rem);
+        max-width: 14ch;
+      }
+      .rail {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(300px, 34vw);
+        gap: 1rem;
+        overflow-x: auto;
+        padding: 0.5rem 0 2.5rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+      }
+      .panel {
+        scroll-snap-align: start;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: var(--elev);
+        min-height: 480px;
+        display: grid;
+        grid-template-rows: 220px 1fr;
+      }
+      .panel .shot {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .panel .body {
+        padding: 1.15rem 1.2rem 1.3rem;
+        border-top: 4px solid var(--accent, #2f5d50);
+      }
+      .panel h2 {
+        font-size: 1.45rem;
+        margin: 0.35rem 0;
+      }
+      .panel .tag {
+        font-weight: 700;
+        color: var(--muted);
+        margin: 0 0 0.5rem;
+      }
+      .panel p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="back">
+      <a href="./index.html">← All ideas</a>
+      <strong>Idea 02 · Film rail</strong>
+    </div>
+    <div class="wrap head">
+      <p class="eyebrow">Own products · Exclusive</p>
+      <h1>Scroll the product rail</h1>
+      <p class="hint">Drag / trackpad sideways · real A-Vickna products</p>
+    </div>
+    <div class="rail wrap" id="rail"></div>
+    <script src="./products.js"></script>
+    <script>
+      const rail = document.getElementById('rail');
+      window.VK_PRODUCTS.forEach((p) => {
+        const el = document.createElement('article');
+        el.className = 'panel';
+        el.style.setProperty('--accent', p.accent);
+        el.innerHTML = `
+          <img class="shot" src="${p.image}" alt="${p.name}" />
+          <div class="body">
+            <span class="exclusive">${p.exclusive}</span>
+            <h2>${p.name}</h2>
+            <p class="tag">${p.tagline}</p>
+            <p>${p.blurb}</p>
+            <div class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</div>
+          </div>`;
+        rail.appendChild(el);
+      });
+    </script>
+  </body>
+</html>

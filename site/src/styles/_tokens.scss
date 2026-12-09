@@ -29,17 +29,33 @@
   --vk-stamp-shadow: var(--vk-shadow-md);
   --vk-glow: 0 18px 48px -16px rgba(47, 93, 80, 0.35);
 
+  /* Product brand primaries (from each product’s own tokens) */
   --vk-borebro: #3a63d8;
+  --vk-borebro-2: #0b1f3a;
+  --vk-borebro-3: #1f7a52;
+  --vk-borebro-4: #a2622c;
   --vk-flowpart: #4f0606;
-  --vk-kindred: #8b4a3a;
-  --vk-qrpic: #0b1f3a;
+  --vk-flowpart-2: #4776a8;
+  --vk-flowpart-3: #26845b;
+  --vk-flowpart-4: #d18b28;
+  --vk-kindred: #1f2a44;
+  --vk-kindred-2: #7a1f3d;
+  --vk-kindred-3: #3f8f71;
+  --vk-kindred-4: #5b8fd6;
+  --vk-qrpic: #0b1f36;
+  --vk-qrpic-2: #1f6feb;
+  --vk-qrpic-3: #1b7a4a;
+  --vk-qrpic-4: #9a6700;
   --vk-toolarc: #5a7863;
+  --vk-toolarc-2: #3d4658;
+  --vk-toolarc-3: #4a6852;
+  --vk-toolarc-4: #525e75;
 
   --vk-radius: 16px;
   --vk-radius-lg: 26px;
   --vk-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --vk-font-display: 'Syne Variable', Syne, 'Space Grotesk', sans-serif;
+  --vk-font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Geist Variable', sans-serif;
   --vk-font-body: 'Geist Variable', Geist, Manrope, system-ui, sans-serif;
   --vk-font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
 
