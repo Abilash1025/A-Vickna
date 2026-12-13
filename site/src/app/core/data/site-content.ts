@@ -21,19 +21,19 @@ export const ABOUT = {
   eyebrow: 'A-Vickna · Software company',
   title: 'The company Abilash runs',
   titleAccent: '',
-  sub: 'Exclusive private-first products plus brand-true client systems — one craft bar.',
+  sub: 'A small startup he opened for himself — products and client work from one desk in Negombo.',
   founder: {
     name: 'Ravichandran Abilash',
     aka: 'Vickna',
     role: 'Founder · Engineer · Product builder',
     base: 'Negombo, Sri Lanka',
     dayJob:
-      'By day: production engineering at Omni-Health (web systems + robotics with URScript & ROS). By choice: he designs, builds, and ships everything under A-Vickna.',
+      'Abilash works a day job in production engineering — and still needed something that was his. A-Vickna is that place: a small company under the name Vickna, where he builds for himself first.',
     portrait: '/brand/logos/abilash-portfolio.jpg',
     companyMark: '/brand/logos/a-vickna.jpg',
   },
   leadOpen:
-    'Independent software company — private-first products and brand-true client systems from one desk in Negombo. Brief to ship stays under one craft bar.',
+    'A-Vickna is Abilash’s own small software startup — not a big agency. Opened so he could ship exclusive products and selected client systems under one seal, on his terms, from Negombo.',
   lead: [
     'Kindred, BoreBro, FlowPart, QRPIC, ToolArc — exclusive A-Vickna builds.',
     'Brand-true systems for printing, fitness, and publishing.',
@@ -41,7 +41,7 @@ export const ABOUT = {
   aboutMe: {
     label: 'About me',
     text:
-      'Founder, engineer, and product builder behind A-Vickna. Ships five exclusive products and selected client systems — NS Print Mart, ZidFit, and Script Art House — with the same care from sketch to live.',
+      'I’m Ravichandran Abilash — people also know me as Vickna. I opened A-Vickna because I needed a company of my own: a quiet startup desk to invent products, take on brand-true client work, and prove craft without waiting for permission. Five exclusive products and builds like NS Print Mart, ZidFit, and Script Art House came from that choice.',
     cta: 'View my portfolio',
     href: '#clients',
   },
@@ -79,8 +79,8 @@ export const ABOUT = {
   panelBody: 'Concept to production under A-Vickna — save, build, test, deploy on one craft bar.',
   stats: [
     { value: '5', label: 'Own products' },
-    { value: 'Full-stack', label: 'Angular · NestJS · Laravel · Node' },
     { value: '3', label: 'Client systems' },
+    { value: '1', label: 'Desk · Negombo' },
   ],
   meta: [
     { label: 'Company', value: 'A-Vickna' },
@@ -132,16 +132,16 @@ export const ABOUT = {
 };
 
 export const PRODUCTS_INTRO = {
-  eyebrow: 'Own products · Exclusive',
-  title: 'Five products. Built only by A-Vickna.',
-  lede: 'These are company-owned products — conceived, designed, and engineered by Vickna. Not client hand-me-downs. Not white-label shells. Exclusive A-Vickna development.',
+  eyebrow: 'Our products · Exclusive',
+  title: 'Our products. Built only by A-Vickna.',
+  lede: 'These five are A-Vickna’s own company products — conceived, designed, and engineered by Vickna. Not client hand-me-downs. Not white-label shells. Exclusive development under the company seal.',
   note: 'Every product below ships under the A-Vickna privacy and craft bar: Angular-led where it fits, private-first defaults, and production-minded delivery.',
 };
 
 export const CLIENTS_INTRO = {
   eyebrow: 'Client software',
   title: 'Selected work for real businesses',
-  lede: 'Brand-true builds for printing, fitness, and publishing — separate from the exclusive product line, linked from About so you can jump straight to each engagement. Same craft bar as the company products.',
+  lede: 'Brand-true builds for printing, fitness, and publishing — separate from Our Products above. Same craft bar as the company line, built for real businesses.',
 };
 
 export const CLIENTS = [
@@ -229,7 +229,7 @@ export const ORIGIN = {
   paragraphs: [
     'When I was born, my mom had two names ready — Abilasha if I was a girl, Vickna Sagar if I was a boy. The nurses asked for the certificate name too fast. She panicked and wrote Abilash.',
     'Abilash is the name on the birth certificate and the day-job / portfolio identity — the person clients and colleagues already know. Vickna was the name she almost gave him. A-Vickna is the company built under that second name.',
-    'Opening the company under Vickna was intentional. Personal portfolio sites hold experiments and biography. A company needs a seal, a product line, a client delivery promise, and a place those things can grow without confusing “me” with “the studio.”',
+    'Opening the company under Vickna was intentional. Personal portfolio sites hold experiments and biography. A company needs a seal, a product line, a client delivery promise, and a place those things can grow without confusing “me” with “the workshop.”',
     'Abilash remains the engineer people meet. Vickna ships as A-Vickna — five exclusive products, selected client systems, and a craft bar that does not bend for speed alone.',
   ],
 };

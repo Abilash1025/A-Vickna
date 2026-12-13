@@ -1,0 +1,42 @@
+@let a = about();
+
+<div class="dossier">
+  <div class="dossier__founder">
+    <div class="dossier__marks">
+      <span class="vk-mark dossier__mark">
+        <img [src]="a.founder.companyMark" width="72" height="72" alt="A-Vickna" />
+      </span>
+      <span class="dossier__join" aria-hidden="true"></span>
+      <span class="vk-mark dossier__mark">
+        <img [src]="a.founder.portrait" width="72" height="72" alt="Abilash" />
+      </span>
+    </div>
+
+    <div class="dossier__who">
+      <p class="dossier__name">{{ a.founder.name }}</p>
+      <p class="dossier__meta">
+        <span>{{ a.founder.aka }}</span>
+        <i aria-hidden="true"></i>
+        <span>{{ a.founder.base }}</span>
+      </p>
+    </div>
+
+    <a class="vk-btn vk-btn--primary dossier__cta" [href]="a.aboutMe.href" data-magnetic>
+      {{ a.aboutMe.cta }}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <p class="dossier__day">{{ a.founder.dayJob }}</p>
+
+  <div class="dossier__twins">
+    <article class="dossier__twin">
+      <p class="dossier__kicker">01 · Company</p>
+      <p class="dossier__copy">{{ a.leadOpen }}</p>
+    </article>
+    <article class="dossier__twin dossier__twin--soft">
+      <p class="dossier__kicker">02 · {{ a.aboutMe.label }}</p>
+      <p class="dossier__copy">{{ a.aboutMe.text }}</p>
+    </article>
+  </div>
+</div>

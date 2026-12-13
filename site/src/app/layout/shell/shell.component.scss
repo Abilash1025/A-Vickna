@@ -71,6 +71,17 @@ main {
   box-shadow: var(--vk-shadow-xs);
 }
 
+.nav a.is-active {
+  color: var(--vk-white);
+  background: var(--vk-accent);
+  box-shadow: none;
+}
+
+.nav a.is-active:hover {
+  color: var(--vk-white);
+  background: var(--vk-accent-hover);
+}
+
 .top__cta {
   min-height: 2.65rem;
   padding-inline: 1.05rem;
@@ -123,22 +134,41 @@ main {
 }
 
 @media (max-width: 900px) {
+  .top {
+    background: color-mix(in srgb, var(--vk-white) 94%, transparent);
+  }
+
   .top__inner {
     flex-wrap: wrap;
     min-height: auto;
-    padding: 0.65rem 0 0.75rem;
-    gap: 0.55rem 0.85rem;
+    padding: 0.55rem 0 0.6rem;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .brand {
+    font-size: 0.98rem;
+  }
+
+  .brand .vk-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand .vk-mark img {
+    width: 30px;
+    height: 30px;
   }
 
   .nav {
     order: 3;
     width: 100%;
     margin-left: 0;
-    gap: 0.15rem;
+    gap: 0.1rem;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding-bottom: 0.15rem;
+    padding: 0 0.1rem 0.1rem;
+    scroll-padding-inline: 0.5rem;
   }
 
   .nav::-webkit-scrollbar {
@@ -147,11 +177,14 @@ main {
 
   .nav a {
     flex-shrink: 0;
-    font-size: 0.85rem;
-    padding: 0.4rem 0.6rem;
+    font-size: 0.82rem;
+    padding: 0.38rem 0.58rem;
   }
 
   .top__cta {
     margin-left: auto;
+    min-height: 2.35rem;
+    padding-inline: 0.9rem;
+    font-size: 0.85rem;
   }
 }

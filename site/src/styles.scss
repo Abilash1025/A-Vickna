@@ -8,6 +8,19 @@
 @import 'aos/dist/aos.css';
 @import 'open-props/easings.min.css';
 
+/* Hard-refresh failsafe: never leave AOS nodes permanently invisible */
+[data-aos].aos-animate {
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -17,6 +30,13 @@
 html {
   scroll-behavior: auto;
   scroll-padding-top: calc(var(--vk-nav) + 12px);
+}
+
+@media (max-width: 900px) {
+  html {
+    /* Sticky header stacks brand + nav row on small screens (~118px). */
+    scroll-padding-top: 132px;
+  }
 }
 
 body {
@@ -187,11 +207,11 @@ p {
   border-radius: 8px;
 }
 
-/* Shared section opener — used by Products, Clients, Contact, Workshop, etc. */
+/* Shared section opener — P08 rule bookends */
 .section-intro,
 .vk-head-split {
   margin-bottom: clamp(1.5rem, 3.5vw, 2.4rem);
-  padding: 0;
+  padding: 0.85rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -201,8 +221,8 @@ p {
 .section-intro__eyebrow,
 .vk-head-split .vk-eyebrow,
 .vk-eyebrow {
-  margin: 0 0 0.65rem;
-  font-size: 0.72rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -213,27 +233,32 @@ p {
 .vk-head-split {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(1rem, 3vw, 2.5rem);
-  align-items: end;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
 }
 
 .section-intro__grid {
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--vk-line);
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .vk-head-split {
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--vk-line);
+  padding-bottom: 0;
+}
+
+.section-intro__main {
+  display: grid;
+  gap: 0;
+  min-width: 0;
 }
 
 .section-intro__title,
 .vk-head-split__main h2,
 .section-intro h2 {
   margin: 0;
-  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
-  letter-spacing: -0.045em;
-  line-height: 1.08;
+  font-size: clamp(1.45rem, 2.7vw, 1.95rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
   max-width: 22ch;
 }
 
@@ -246,10 +271,10 @@ p {
 .vk-head-split__side p {
   margin: 0;
   color: var(--vk-ink-soft);
-  font-size: clamp(0.98rem, 1.35vw, 1.08rem);
-  line-height: 1.65;
+  font-size: clamp(0.94rem, 1.25vw, 1.02rem);
+  line-height: 1.6;
   max-width: 42ch;
-  padding-bottom: 0.15rem;
+  padding-bottom: 0;
 }
 
 .vk-head-split__side {
@@ -261,10 +286,10 @@ p {
   grid-template-columns: auto 1fr;
   gap: 0.85rem;
   align-items: baseline;
-  margin: 1rem 0 0;
+  margin: 0.95rem 0 0;
   color: var(--vk-ink-soft);
   line-height: 1.6;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .section-intro__note-label {

@@ -10,7 +10,13 @@
 
       <nav class="nav" aria-label="Primary">
         @for (link of links; track link.href) {
-          <a [href]="link.href">{{ link.label }}</a>
+          <a
+            [href]="link.href"
+            [class.is-active]="activeId() === link.id"
+            [attr.aria-current]="activeId() === link.id ? 'location' : null"
+          >
+            {{ link.label }}
+          </a>
         }
       </nav>
 

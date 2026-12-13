@@ -21,6 +21,8 @@ export class AppComponent implements OnInit {
   }
 
   onLoaded(): void {
+    // After the stamp loader clears, re-arm scroll motion + AOS against final layout.
     this.motion.refreshPageMotion();
+    requestAnimationFrame(() => this.motion.refreshPageMotion());
   }
 }

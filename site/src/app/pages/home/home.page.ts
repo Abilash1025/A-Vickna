@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  computed,
   inject,
   signal,
   viewChild,
@@ -21,16 +22,48 @@ import {
   WORKSHOP_REELS,
 } from '../../core/data/site-content';
 import { MotionService } from '../../core/motion/motion.service';
+import { AboutDossierComponent } from '../../shared/about-dossier/about-dossier.component';
+import {
+  HeroReel,
+  WorkbenchStageComponent,
+} from '../../shared/workbench-stage/workbench-stage.component';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AOS from 'aos';
 
 type CodeToken = { text: string; cls?: 'k' | 's' | 'f' | 'n' };
 
+const HERO_REELS: HeroReel[] = [
+  {
+    key: 'desk',
+    label: 'Desk',
+    title: 'Vickna at the workshop desk',
+    meta: 'Angular 19 · Private-first',
+    src: '/media/hero-loop.mp4',
+    poster: '/media/hero-still.jpg',
+  },
+  {
+    key: 'robotics',
+    label: 'Robotics',
+    title: 'Small robotic arm calibration',
+    meta: 'URScript · ROS · 60fps',
+    src: '/media/robot-arm-loop.mp4',
+    poster: '/media/robot-arm-still.jpg',
+  },
+  {
+    key: 'coding',
+    label: 'Code',
+    title: 'Late-night product engineering',
+    meta: 'TypeScript · NestJS · Laravel',
+    src: '/media/coding-loop.mp4',
+    poster: '/media/coding-still.jpg',
+  },
+];
+
 @Component({
   selector: 'vk-home-page',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, WorkbenchStageComponent, AboutDossierComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -39,7 +72,6 @@ export class HomePage implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly brandMark = viewChild<ElementRef<HTMLElement>>('brandMark');
   private readonly heroText = viewChild<ElementRef<HTMLElement>>('heroText');
   private readonly heroVisual = viewChild<ElementRef<HTMLElement>>('heroVisual');
   private readonly codeTyped = viewChild<ElementRef<HTMLPreElement>>('codeTyped');
@@ -52,6 +84,17 @@ export class HomePage implements AfterViewInit {
   readonly origin = ORIGIN;
   readonly contact = CONTACT;
   readonly reels = WORKSHOP_REELS;
+  readonly heroReels = HERO_REELS;
+
+  readonly activeWorkbenchSlug = signal(PRODUCTS[0].slug);
+  readonly activeHeroReelKey = signal<HeroReel['key']>('desk');
+  readonly activeWorkbenchProduct = computed(
+    () => this.products.find((p) => p.slug === this.activeWorkbenchSlug()) ?? this.products[0]
+  );
+  readonly activeHeroReel = computed(
+    () => this.heroReels.find((r) => r.key === this.activeHeroReelKey()) ?? this.heroReels[0]
+  );
+  private autoCycleTimer: ReturnType<typeof setInterval> | null = null;
 
   formName = '';
   formMessage = '';
@@ -90,24 +133,61 @@ export class HomePage implements AfterViewInit {
     afterNextRender(() => this.initCodeTyping());
   }
 
+  private aosReady = false;
+  private aosFailsafeTimer: ReturnType<typeof setTimeout> | null = null;
+
   ngAfterViewInit(): void {
     this.muteAllVideos();
     this.animateHeroOnce();
-    this.initAos();
+    this.startWorkbenchAutoCycle();
 
     const unregister = this.motion.registerPageEnhancer(() => {
       this.bindPageMotion();
     });
+    // Wait for loader → refreshPageMotion; only seed once if loader already done.
     requestAnimationFrame(() => {
       this.bindPageMotion();
       this.motion.bindVideoVisibility();
       ScrollTrigger.refresh();
-      AOS.refresh();
     });
 
     this.destroyRef.onDestroy(() => {
       unregister();
       this.stopCodeTyping();
+      this.stopWorkbenchAutoCycle();
+      if (this.aosFailsafeTimer) clearTimeout(this.aosFailsafeTimer);
+    });
+  }
+
+  selectWorkbenchProduct(slug: (typeof PRODUCTS)[number]['slug']): void {
+    this.activeWorkbenchSlug.set(slug);
+    this.startWorkbenchAutoCycle();
+  }
+
+  private startWorkbenchAutoCycle(): void {
+    this.stopWorkbenchAutoCycle();
+    if (this.motion.prefersReducedMotion || this.products.length < 2) return;
+    this.autoCycleTimer = setInterval(() => {
+      const current = this.activeWorkbenchSlug();
+      const idx = this.products.findIndex((p) => p.slug === current);
+      const next = this.products[(idx + 1) % this.products.length];
+      if (next) this.activeWorkbenchSlug.set(next.slug);
+    }, 7000);
+  }
+
+  private stopWorkbenchAutoCycle(): void {
+    if (this.autoCycleTimer !== null) {
+      clearInterval(this.autoCycleTimer);
+      this.autoCycleTimer = null;
+    }
+  }
+
+  selectHeroReel(key: HeroReel['key']): void {
+    if (this.activeHeroReelKey() === key) return;
+    this.activeHeroReelKey.set(key);
+    requestAnimationFrame(() => {
+      this.motion.enforceSilentVideos();
+      this.motion.bindVideoVisibility();
     });
   }
 
@@ -131,16 +211,45 @@ export class HomePage implements AfterViewInit {
   }
 
   private initAos(): void {
-    if (this.motion.prefersReducedMotion) return;
-    AOS.init({
-      duration: 600,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 40,
-      // Avoid continuous scroll listeners fighting the wheel.
-      disableMutationObserver: true,
-      throttleDelay: 99,
-      debounceDelay: 50,
+    if (this.motion.prefersReducedMotion) {
+      this.forceAosVisible();
+      return;
+    }
+
+    if (!this.aosReady) {
+      AOS.init({
+        duration: 600,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 40,
+        disableMutationObserver: true,
+        throttleDelay: 99,
+        debounceDelay: 50,
+      });
+      this.aosReady = true;
+    }
+
+    // Loader can finish after first paint — refresh positions so aos-animate applies.
+    requestAnimationFrame(() => {
+      AOS.refreshHard();
+      ScrollTrigger.refresh();
+    });
+
+    if (this.aosFailsafeTimer) clearTimeout(this.aosFailsafeTimer);
+    this.aosFailsafeTimer = setTimeout(() => this.forceAosVisible(), 2200);
+  }
+
+  /** If AOS never flips a node (race on hard refresh), force it visible. */
+  private forceAosVisible(): void {
+    const root = this.host.nativeElement as HTMLElement;
+    root.querySelectorAll<HTMLElement>('[data-aos]').forEach((el) => {
+      if (!el.classList.contains('aos-animate')) {
+        el.classList.add('aos-animate');
+      }
+      if (getComputedStyle(el).opacity === '0') {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }
     });
   }
 
@@ -155,31 +264,22 @@ export class HomePage implements AfterViewInit {
 
     const text = this.heroText()?.nativeElement;
     const visual = this.heroVisual()?.nativeElement;
-    const brand = this.brandMark()?.nativeElement;
 
     if (text) {
       gsap.from(text.children, {
         opacity: 0,
         y: 14,
-        duration: 0.95,
-        stagger: 0.07,
-        ease: 'power3.out',
-        delay: 0.08,
-      });
-    }
-    if (brand) {
-      gsap.from(brand, {
-        opacity: 0,
-        y: 10,
         duration: 0.9,
+        stagger: 0.06,
         ease: 'power3.out',
+        delay: 0.06,
       });
     }
     if (visual) {
       gsap.fromTo(
         visual,
-        { opacity: 0.7, scale: 1.03 },
-        { opacity: 1, scale: 1, duration: 1.25, ease: 'power2.out' }
+        { opacity: 0.65, y: 18, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.05, ease: 'power3.out', delay: 0.1 }
       );
     }
   }
@@ -313,6 +413,74 @@ export class HomePage implements AfterViewInit {
     ScrollTrigger.getAll()
       .filter((t) => String(t.vars.id || '').startsWith('vk-'))
       .forEach((t) => t.kill());
-    // No scrub/parallax — keeps wheel scroll 1:1 with the page.
+    // Init/refresh AOS after loader motion refresh so sections are not stuck opacity:0.
+    this.initAos();
+    this.animateOriginOnce();
+  }
+
+  /** Origin V4: circular video + story stagger — no seal rotation. */
+  private animateOriginOnce(): void {
+    const root = this.host.nativeElement.querySelector('#origin') as HTMLElement | null;
+    if (!root) return;
+
+    const orb = root.querySelector('.origin__orb');
+    const glow = root.querySelector('.origin__orb-glow');
+    const marks = root.querySelectorAll('.origin__marks > *');
+    const label = root.querySelector('.origin__seal-label');
+    const lines = root.querySelectorAll('.story-line');
+    if (!orb || !lines.length) return;
+
+    const targets = [glow, orb, ...Array.from(marks), label, ...Array.from(lines)].filter(
+      Boolean
+    ) as Element[];
+
+    if (this.motion.prefersReducedMotion) {
+      gsap.set(targets, { clearProps: 'all', opacity: 1, y: 0, scale: 1 });
+      return;
+    }
+
+    // immediateRender:false — do not hide content before ScrollTrigger arms (fixes blank refresh).
+    gsap
+      .timeline({
+        defaults: { ease: 'power3.out', immediateRender: false },
+        scrollTrigger: {
+          id: 'vk-origin',
+          trigger: root,
+          start: 'top 72%',
+          once: true,
+          // If already in view on refresh/hash, still play.
+          toggleActions: 'play none none none',
+        },
+      })
+      .fromTo(glow, { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7 }, 0)
+      .fromTo(orb, { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9 }, 0.05)
+      .fromTo(
+        marks,
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, stagger: 0.08 },
+        '-=0.4'
+      )
+      .fromTo(label, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, '-=0.25')
+      .fromTo(
+        lines,
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.12 },
+        '-=0.2'
+      );
+
+    gsap.to(glow, {
+      scale: 1.06,
+      opacity: 0.9,
+      duration: 3.4,
+      yoyo: true,
+      repeat: -1,
+      ease: 'sine.inOut',
+      scrollTrigger: {
+        id: 'vk-origin-glow',
+        trigger: root,
+        start: 'top 80%',
+        once: true,
+      },
+    });
   }
 }

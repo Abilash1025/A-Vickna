@@ -1,0 +1,85 @@
+@let activeP = product();
+
+<div
+  class="wb"
+  [style.--wb-accent]="activeP.accent"
+  [style.--wb-surface]="activeP.surface"
+>
+  @for (item of [activeP]; track item.slug) {
+    <div class="wb__swap">
+      <header class="wb__head">
+        <div class="wb__brand">
+          <span class="wb__logo">
+            <img [src]="item.logo" width="32" height="32" [alt]="item.name + ' mark'" />
+          </span>
+          <div>
+            <strong>{{ item.name }}</strong>
+            <small>{{ item.tagline }}</small>
+          </div>
+        </div>
+        <a class="wb__jump" [href]="'#product-' + item.slug">
+          View case <span aria-hidden="true">→</span>
+        </a>
+      </header>
+
+      <div class="wb__stage">
+        <div class="wb__devices">
+          <figure class="wb__desk">
+            <div class="wb__chrome" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <span>{{ item.slug }}.a-vickna</span>
+            </div>
+            <img
+              [src]="item.imageDesktop"
+              width="2880"
+              height="1800"
+              decoding="async"
+              [alt]="item.name + ' desktop preview'"
+            />
+          </figure>
+
+          <figure class="wb__phone" aria-hidden="true">
+            <img
+              [src]="item.imageMobile"
+              width="780"
+              height="1328"
+              decoding="async"
+              alt=""
+            />
+          </figure>
+        </div>
+
+        <div class="wb__meta">
+          <div class="wb__stack">
+            @for (tech of item.stack; track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+          <div class="wb__highlights">
+            @for (h of item.highlights.slice(0, 3); track h.label) {
+              <span class="wb__metric" [style.--chip]="h.color">
+                <i aria-hidden="true"></i>
+                {{ h.label }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <footer class="wb__actions">
+    <a class="wb__cta wb__cta--primary" href="#products">
+      <span>Our products</span>
+      <span class="wb__cta-badge" aria-hidden="true">→</span>
+    </a>
+    <a class="wb__cta wb__cta--client" href="#clients">
+      <span>Client work</span>
+      <span class="wb__cta-badge" aria-hidden="true">↗</span>
+    </a>
+    <a class="wb__cta wb__cta--about" href="#about">
+      <span>About Vickna</span>
+      <span class="wb__cta-badge" aria-hidden="true">↗</span>
+    </a>
+  </footer>
+</div>

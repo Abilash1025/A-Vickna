@@ -19,7 +19,7 @@ import { Component } from '@angular/core';
           <p>Brand site, product UI, Angular builds with intentional motion.</p>
         </a>
         <a class="card" href="mailto:hello@a-vickna.example?subject=Product%20feedback" data-reveal>
-          <span class="label">Products</span>
+          <span class="label">Our Products</span>
           <strong>Send product feedback</strong>
           <p>Ideas, bugs, or “when is this live?” for BoreBro, FlowPart, Kindred, QRPIC, ToolArc.</p>
         </a>

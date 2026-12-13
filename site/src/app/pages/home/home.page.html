@@ -1,38 +1,82 @@
-<!-- HERO · previous video visual (workshop untouched below) -->
+<!-- HERO · Workbench Stage -->
 <section class="hero" id="top">
   <div class="vk-wrap hero__inner">
     <div class="hero__text" #heroText>
-      <div class="hero__brandrow" #brandMark>
-        <span class="vk-mark vk-mark--lg">
-          <img src="/brand/logos/a-vickna.jpg" width="64" height="64" alt="" />
+      <div class="hero__brand">
+        <span class="vk-mark hero__brand-mark">
+          <img src="/brand/logos/a-vickna.jpg" width="52" height="52" alt="A-Vickna mark" />
         </span>
-        <span>A-Vickna</span>
+        <span class="hero__brand-name">A-Vickna</span>
       </div>
 
-      <h1 class="hero__title">Software that ships.</h1>
+      <h1 class="hero__title">
+        Crafted software<br />
+        <em>built to stay yours.</em>
+      </h1>
 
       <p class="hero__desc">
-        A software company by Vickna (Ravichandran Abilash) — exclusive private-first products and
-        brand-true client systems. About the company, the work, and the person behind it.
+        A-Vickna is Vickna’s independent workshop — five private-first browser products alongside
+        brand-true web &amp; robotics engineering.
       </p>
 
-      <div class="hero__actions">
-        <a class="vk-btn vk-btn--primary" href="#about" data-magnetic>About me</a>
-        <a class="vk-btn vk-btn--ghost" href="#clients" data-magnetic>See my work</a>
+      <div class="hero__switcher">
+        <span class="hero__switcher-label">Inspect inside stage</span>
+        <div class="hero__pills" role="tablist" aria-label="Preview A-Vickna products in stage">
+          @for (p of products; track p.slug) {
+            <button
+              type="button"
+              role="tab"
+              class="hero__pill"
+              [class.is-active]="activeWorkbenchSlug() === p.slug"
+              [attr.aria-selected]="activeWorkbenchSlug() === p.slug"
+              [style.--pill-accent]="p.accent"
+              (click)="selectWorkbenchProduct(p.slug)"
+            >
+              <img [src]="p.logo" width="18" height="18" alt="" />
+              <span>{{ p.name }}</span>
+              @if (activeWorkbenchSlug() === p.slug) {
+                <span class="hero__pill-progress" aria-hidden="true"></span>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      @let activeR = activeHeroReel();
+      <div class="hero__reel">
+        <div class="hero__reel-video">
+          @for (r of heroReels; track r.key) {
+            @if (r.key === activeHeroReelKey()) {
+              <video muted loop playsinline preload="metadata" [poster]="r.poster">
+                <source [src]="r.src" type="video/mp4" />
+              </video>
+            }
+          }
+        </div>
+
+        <div class="hero__reel-info">
+          <span class="hero__reel-kicker">Workshop live · {{ activeR.meta }}</span>
+          <strong>{{ activeR.title }}</strong>
+        </div>
+
+        <div class="hero__reel-tabs" role="tablist" aria-label="Workshop video feed">
+          @for (r of heroReels; track r.key) {
+            <button
+              type="button"
+              role="tab"
+              [class.is-on]="r.key === activeHeroReelKey()"
+              [attr.aria-selected]="r.key === activeHeroReelKey()"
+              (click)="selectHeroReel(r.key)"
+            >
+              {{ r.label }}
+            </button>
+          }
+        </div>
       </div>
     </div>
 
     <div class="hero__visual" #heroVisual>
-      <video
-        class="hero__video"
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster="/media/hero-still.jpg"
-      >
-        <source src="/media/hero-loop.mp4" type="video/mp4" />
-      </video>
+      <vk-workbench-stage [product]="activeWorkbenchProduct()" />
     </div>
   </div>
 </section>
@@ -41,75 +85,40 @@
 <section class="section about" id="about" data-aos="fade-up">
   <div class="vk-wrap">
     <header class="section-intro">
-      <p class="section-intro__eyebrow">{{ about.eyebrow }}</p>
       <div class="section-intro__grid">
-        <h2 class="section-intro__title">{{ about.title }}</h2>
+        <div class="section-intro__main">
+          <p class="section-intro__eyebrow">{{ about.eyebrow }}</p>
+          <h2 class="section-intro__title">{{ about.title }}</h2>
+        </div>
         <p class="section-intro__lede">{{ about.sub }}</p>
       </div>
     </header>
 
     <article class="about-card">
-      <div class="about-card__top">
-        <div class="about-card__marks">
-          <span class="vk-mark about-card__mark">
-            <img [src]="about.founder.companyMark" width="120" height="120" alt="A-Vickna" />
-          </span>
-          <span class="about-card__join" aria-hidden="true"></span>
-          <span class="vk-mark about-card__mark">
-            <img [src]="about.founder.portrait" width="120" height="120" alt="Abilash" />
-          </span>
-        </div>
-
-        <div class="about-card__intro">
-          <div class="about-card__entries">
-            <article class="about-card__entry">
-              <span class="about-card__index" aria-hidden="true">01</span>
-              <div class="about-card__entry-body">
-                <p class="about-card__block-label">Company</p>
-                <p class="about-card__line">
-                  Founded by <strong>{{ about.founder.name }}</strong> ({{ about.founder.aka }}) ·
-                  {{ about.founder.base }}. {{ about.leadOpen }}
-                </p>
-              </div>
-            </article>
-
-            <article class="about-card__entry about-card__entry--me">
-              <span class="about-card__index" aria-hidden="true">02</span>
-              <div class="about-card__entry-body">
-                <p class="about-card__block-label">{{ about.aboutMe.label }}</p>
-                <p class="about-card__line">{{ about.aboutMe.text }}</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="about-card__foot">
-            <a class="vk-btn vk-btn--primary about-card__folio-btn" [href]="about.aboutMe.href" data-magnetic>
-              {{ about.aboutMe.cta }}
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <vk-about-dossier [about]="about" />
 
       <div class="pl" data-aos="fade-up">
-        <div class="pl__top">
-          <div class="pl__copy">
-            <h3>{{ about.panelTitleBefore }}<em>{{ about.panelTitleAccent }}</em></h3>
-            <p>{{ about.panelBody }}</p>
+        <header class="pl__head">
+          <p class="pl__eyebrow">Craft pipeline</p>
+          <div class="pl__head-grid">
+            <h3 class="pl__title">How A-Vickna ships</h3>
+            <p class="pl__lede">
+              Write the product, run save → build → test → deploy, and the exclusive builds land as live
+              output. Click any chip to jump ahead.
+            </p>
           </div>
-          <ul class="pl__stats">
-            @for (s of about.stats; track s.label) {
-              <li>
-                <b>{{ s.value }}</b>
-                <span>{{ s.label }}</span>
-              </li>
-            }
-          </ul>
-        </div>
+          <p class="pl__note">
+            <span class="pl__note-label">Own products</span>
+            <span>
+              The chips below are A-Vickna’s company line — Kindred, BoreBro, FlowPart, QRPIC, ToolArc —
+              not client work. Full stories sit in Our Products right after this.
+            </span>
+          </p>
+        </header>
 
         <div class="pl__pipeline">
           <div class="pl__code">
-            <div class="pl__bar"><span></span><span></span><span></span><b>ship.component.ts</b></div>
+            <div class="pl__bar"><span></span><span></span><span></span><b>input · write</b></div>
             <pre
               class="pl__typed"
               [class.is-done]="codeTypingDone()"
@@ -133,7 +142,7 @@
               <u>LIVE</u>
             </div>
             <div class="pl__out-body">
-              <p class="pl__lane-note">Exclusive A-Vickna builds — click to jump</p>
+              <p class="pl__lane-note">Products appear as the code ships — jump to a case</p>
               <div class="pl__products">
                 @for (p of products; track p.slug; let i = $index) {
                   @if (i < visibleProductCount()) {
@@ -153,15 +162,17 @@
 </section>
 
 <!-- PRODUCTS · equal-height chapters · desktop + mobile frames -->
-<section class="section products" id="products">
+<section class="section products" id="products" data-aos="fade-up">
   <div class="vk-wrap">
     <header class="section-intro" data-aos="fade-up">
-      <p class="section-intro__eyebrow">{{ productsIntro.eyebrow }}</p>
       <div class="section-intro__grid">
-        <h2 class="section-intro__title">{{ productsIntro.title }}</h2>
+        <div class="section-intro__main">
+          <p class="section-intro__eyebrow">{{ productsIntro.eyebrow }}</p>
+          <h2 class="section-intro__title">{{ productsIntro.title }}</h2>
+        </div>
         <p class="section-intro__lede">{{ productsIntro.lede }}</p>
       </div>
-      <p class="section-intro__note">
+      <p class="section-intro__note" data-aos="fade-up" data-aos-delay="80">
         <span class="section-intro__note-label">Craft bar</span>
         <span>{{ productsIntro.note }}</span>
       </p>
@@ -177,6 +188,7 @@
         [style.--accent]="p.accent"
         [style.--surface]="p.surface"
         data-aos="fade-up"
+        [attr.data-aos-delay]="(i % 2) * 80"
       >
         <div class="pcase__copy">
           <div class="pcase__identity">
@@ -279,45 +291,15 @@
   </div>
 </section>
 
-<!-- WORKSHOP REEL — keep structure -->
-<section class="section reel" id="workshop">
-  <div class="vk-wrap">
-    <header class="section-intro" data-aos="fade-up">
-      <p class="section-intro__eyebrow">Workshop reel</p>
-      <div class="section-intro__grid">
-        <h2 class="section-intro__title">Built at night. Shipped for real.</h2>
-        <p class="section-intro__lede">
-          Desk clips from the build loop — sketch, think, code, polish, night grind, and ship.
-        </p>
-      </div>
-    </header>
-    <div class="reel-grid">
-      @for (r of reels; track r.caption) {
-        <figure
-          class="reel-card"
-          [class.reel-card--letterbox]="r.crop === 'letterbox'"
-          [class.reel-card--zoom]="r.crop === 'zoom'"
-          [class.reel-card--arch]="r.crop === 'arch'"
-        >
-          <div class="reel-card__media">
-            <video muted loop playsinline preload="none" [poster]="r.poster">
-              <source [src]="r.src" type="video/mp4" />
-            </video>
-          </div>
-          <figcaption>{{ r.caption }}</figcaption>
-        </figure>
-      }
-    </div>
-  </div>
-</section>
-
 <!-- CLIENTS -->
-<section class="section clients" id="clients">
+<section class="section clients" id="clients" data-aos="fade-up">
   <div class="vk-wrap">
     <header class="section-intro" data-aos="fade-up">
-      <p class="section-intro__eyebrow">{{ clientsIntro.eyebrow }}</p>
       <div class="section-intro__grid">
-        <h2 class="section-intro__title">{{ clientsIntro.title }}</h2>
+        <div class="section-intro__main">
+          <p class="section-intro__eyebrow">{{ clientsIntro.eyebrow }}</p>
+          <h2 class="section-intro__title">{{ clientsIntro.title }}</h2>
+        </div>
         <p class="section-intro__lede">{{ clientsIntro.lede }}</p>
       </div>
     </header>
@@ -334,6 +316,7 @@
         [attr.target]="c.href.startsWith('http') ? '_blank' : null"
         rel="noopener"
         data-aos="fade-up"
+        [attr.data-aos-delay]="i * 70"
       >
         <div class="ccase__im">
           <img [src]="c.image" [alt]="c.name" loading="lazy" />
@@ -361,32 +344,94 @@
   </div>
 </section>
 
-<!-- ORIGIN -->
-<section class="section origin" id="origin">
+<!-- WORKSHOP REEL -->
+<section class="section reel" id="workshop" data-aos="fade-up">
   <div class="vk-wrap">
     <header class="section-intro" data-aos="fade-up">
-      <p class="section-intro__eyebrow">{{ origin.eyebrow }}</p>
       <div class="section-intro__grid">
-        <h2 class="section-intro__title">{{ origin.title }}</h2>
+        <div class="section-intro__main">
+          <p class="section-intro__eyebrow">Workshop reel</p>
+          <h2 class="section-intro__title">Built at night. Shipped for real.</h2>
+        </div>
+        <p class="section-intro__lede">
+          Desk clips from the build loop — sketch, think, code, polish, night grind, and ship.
+        </p>
+      </div>
+    </header>
+    <div class="reel-grid">
+      @for (r of reels; track r.caption; let i = $index) {
+        <figure
+          class="reel-card"
+          [class.reel-card--letterbox]="r.crop === 'letterbox'"
+          [class.reel-card--zoom]="r.crop === 'zoom'"
+          [class.reel-card--arch]="r.crop === 'arch'"
+          data-aos="fade-up"
+          [attr.data-aos-delay]="i * 70"
+        >
+          <div class="reel-card__media">
+            <video muted loop playsinline preload="none" [poster]="r.poster">
+              <source [src]="r.src" type="video/mp4" />
+            </video>
+          </div>
+          <figcaption>{{ r.caption }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN · V4 seal layout · circular workshop video + GSAP -->
+<section class="section origin" id="origin" data-aos="fade-up">
+  <div class="vk-wrap">
+    <header class="section-intro" data-aos="fade-up">
+      <div class="section-intro__grid">
+        <div class="section-intro__main">
+          <p class="section-intro__eyebrow">{{ origin.eyebrow }}</p>
+          <h2 class="section-intro__title">{{ origin.title }}</h2>
+        </div>
         <p class="section-intro__lede">
           The almost-name that became the company seal — and why Abilash and Vickna both stay.
         </p>
       </div>
     </header>
 
-    <div class="origin__board vk-elev vk-elev--lg" data-aos="fade-up">
-      <div class="origin__seal">
-        <span class="vk-mark vk-mark--lg">
-          <img src="/brand/logos/a-vickna.jpg" width="96" height="96" alt="" />
-        </span>
-        <span class="vk-mark">
-          <img src="/brand/logos/abilash-portfolio.jpg" width="56" height="56" alt="" />
-        </span>
+    <div class="origin__stage" data-aos="fade-up" data-aos-delay="100">
+      <div class="origin__visual">
+        <div class="origin__orb">
+          <div class="origin__orb-glow" aria-hidden="true"></div>
+          <video
+            class="origin__video"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/media/coding-vickna-still.jpg"
+          >
+            <source src="/media/coding-vickna-loop.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="origin__marks">
+          <span class="vk-mark origin__mark">
+            <img src="/brand/logos/a-vickna.jpg" width="52" height="52" alt="A-Vickna" />
+          </span>
+          <span class="origin__join" aria-hidden="true"></span>
+          <span class="vk-mark origin__mark">
+            <img src="/brand/logos/abilash-portfolio.jpg" width="52" height="52" alt="Abilash" />
+          </span>
+        </div>
         <span class="origin__seal-label">Origin</span>
       </div>
+
       <div class="origin__copy">
         @for (p of origin.paragraphs; track p; let i = $index) {
-          <p [class.origin__quote]="i === 0">{{ p }}</p>
+          @if (i === 0) {
+            <p class="origin__quote story-line">{{ p }}</p>
+          } @else {
+            <div class="origin__beat story-line">
+              <span class="origin__num">0{{ i + 1 }}</span>
+              <p>{{ p }}</p>
+            </div>
+          }
         }
       </div>
     </div>
@@ -394,18 +439,20 @@
 </section>
 
 <!-- CONTACT -->
-<section class="section contact" id="contact">
+<section class="section contact" id="contact" data-aos="fade-up">
   <div class="vk-wrap">
     <header class="section-intro" data-aos="fade-up">
-      <p class="section-intro__eyebrow">{{ contact.eyebrow }}</p>
       <div class="section-intro__grid">
-        <h2 class="section-intro__title">{{ contact.title }}</h2>
+        <div class="section-intro__main">
+          <p class="section-intro__eyebrow">{{ contact.eyebrow }}</p>
+          <h2 class="section-intro__title">{{ contact.title }}</h2>
+        </div>
         <p class="section-intro__lede">{{ contact.lede }}</p>
       </div>
     </header>
 
     <div class="contact__inner">
-      <div class="contact__aside">
+      <div class="contact__aside" data-aos="fade-up" data-aos-delay="60">
         <dl class="contact__dir vk-elev">
           <div class="contact__row">
             <dt>Email</dt>
@@ -439,7 +486,7 @@
         </div>
       </div>
 
-      <form class="contact__pass vk-elev vk-elev--lg" (submit)="sendWhatsApp($event)" data-aos="fade-up">
+      <form class="contact__pass vk-elev vk-elev--lg" (submit)="sendWhatsApp($event)" data-aos="fade-up" data-aos-delay="120">
         <div class="contact__pass-top">
           <span class="contact__air">A-Vickna</span>
           <span class="contact__no">Brief intake</span>
@@ -463,7 +510,7 @@
             placeholder="Product, client site, API, or robotics-aware build — what are we shipping?"
           ></textarea>
         </label>
-        <button class="vk-btn vk-btn--primary" type="submit" data-magnetic>Send on WhatsApp</button>
+        <button class="vk-btn vk-btn--primary contact__submit" type="submit">Send on WhatsApp</button>
         <a class="contact__alt" [href]="mailStudio()">Or book by email · 15–20 min</a>
       </form>
     </div>
