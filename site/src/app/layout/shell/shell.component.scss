@@ -220,8 +220,9 @@ main {
   flex-direction: column;
   flex: 0 0 auto;
   justify-content: flex-start;
-  gap: 2px;
+  gap: 16px;
   min-height: 0;
+  margin-top: 10px;
 }
 
 .mn-links a {
@@ -303,8 +304,8 @@ main {
 }
 
 .mn-footer {
-  margin-top: 8px;
-  padding-top: 8px;
+  margin-top: 2.4rem;
+  padding-top: 0;
 }
 
 .mn-cta {
