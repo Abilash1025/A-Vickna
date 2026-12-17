@@ -29,8 +29,8 @@ export const ABOUT = {
     base: 'Negombo, Sri Lanka',
     dayJob:
       'Abilash works a day job in production engineering — and still needed something that was his. A-Vickna is that place: a small company under the name Vickna, where he builds for himself first.',
-    portrait: '/brand/logos/abilash-portfolio.jpg',
-    companyMark: '/brand/logos/a-vickna.jpg',
+    portrait: '/brand/logos/ra-mark.png',
+    companyMark: '/brand/logos/av-icon.png',
   },
   leadOpen:
     'A-Vickna is Abilash’s own small software startup — not a big agency. Opened so he could ship exclusive products and selected client systems under one seal, on his terms, from Negombo.',

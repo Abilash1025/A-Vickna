@@ -37,13 +37,10 @@
   object-fit: cover;
 }
 
-.hero__brand-name {
-  font-family: var(--vk-font-display);
-  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  color: var(--vk-ink);
+.hero__wordmark {
+  height: clamp(28px, 3.2vw, 38px);
+  width: auto;
+  display: block;
 }
 
 .hero__title {

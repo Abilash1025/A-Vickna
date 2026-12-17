@@ -7,9 +7,11 @@ import { gsap } from 'gsap';
   template: `
     <div class="loader" [class.is-done]="done" aria-hidden="true">
       <div class="loader__plate" #stamp>
-        <img src="/brand/logos/a-vickna.jpg" width="88" height="88" alt="" />
+        <img src="/brand/logos/av-icon.png" width="88" height="88" alt="" />
       </div>
-      <p class="loader__name" #name>A-Vickna</p>
+      <p class="loader__name" #name>
+        <img src="/brand/logos/av-wordmark.png" alt="A-Vickna" />
+      </p>
       <p class="loader__sub" #sub>Pressing the workshop open…</p>
     </div>
   `,
@@ -51,13 +53,11 @@ import { gsap } from 'gsap';
     }
     .loader__name {
       margin: 0;
-      font-family: var(--vk-font-display);
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--vk-ink, #0c1612);
-      background: none;
-      -webkit-text-fill-color: var(--vk-ink, #0c1612);
+    }
+    .loader__name img {
+      height: 42px;
+      width: auto;
+      display: block;
     }
     .loader__sub {
       margin: 0;
