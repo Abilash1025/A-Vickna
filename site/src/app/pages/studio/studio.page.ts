@@ -11,7 +11,7 @@ import { STUDIO_CASES } from '../../core/data/studio';
       <p class="vk-eyebrow" data-reveal>Studio</p>
       <h1 data-reveal>Client craft, same bar as the products</h1>
       <p class="vk-lede" data-reveal>
-        Selected work from freelance and client builds — also reflected on the personal portfolio.
+        Selected work from freelance and client builds, also reflected on the personal portfolio.
         Not every academic project: the pieces that prove brand-first shipping.
       </p>
 

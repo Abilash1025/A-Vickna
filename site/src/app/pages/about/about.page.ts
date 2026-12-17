@@ -10,8 +10,8 @@ import { RouterLink } from '@angular/router';
       <p class="vk-eyebrow" data-reveal>About</p>
       <h1 data-reveal>Named Vickna. Built after hours.</h1>
       <p class="vk-lede" data-reveal>
-        A-Vickna is a leisure-time software studio — products first, select client work second —
-        run by one maker who also ships production web and robotics by day.
+        A-Vickna is a leisure-time software studio. Products first, select client work second.
+        Run by one maker who also ships production web and robotics by day.
       </p>
 
       <figure class="portrait" data-reveal>
@@ -21,13 +21,13 @@ import { RouterLink } from '@angular/router';
       <article class="story" data-reveal>
         <h2>Why Vickna</h2>
         <p>
-          When I was born, my mom had two names ready — <em>Abilasha</em> if I was a girl,
+          When I was born, my mom had two names ready: <em>Abilasha</em> if I was a girl,
           <em>Vickna Sagar</em> if I was a boy. The nurses asked for the birth-certificate name too
           fast. She panicked and wrote <strong>Abilash</strong>.
         </p>
         <p>
-          I kept Abilash for the world and the day job. For this workshop — the software I choose
-          freely — I took the name that almost was: <strong>Vickna</strong>.
+          I kept Abilash for the world and the day job. For this workshop, the software I choose
+          freely, I took the name that almost was: <strong>Vickna</strong>.
         </p>
       </article>
 
@@ -35,7 +35,7 @@ import { RouterLink } from '@angular/router';
         <h2>What lives here</h2>
         <p>
           Five products (BoreBro, FlowPart, Kindred, QRPIC, ToolArc) and a studio lane that includes
-          client work such as NS Print Mart, ZidFit, and Script Art House — the same craft shown on
+          client work such as NS Print Mart, ZidFit, and Script Art House. The same craft shown on
           the personal portfolio, curated for a company site.
         </p>
         <a routerLink="/products" class="vk-btn vk-btn--primary">See products</a>

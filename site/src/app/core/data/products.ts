@@ -52,9 +52,9 @@ export const PRODUCTS: Product[] = [
     name: 'Kindred',
     tagline: 'Kind words are light, but they land.',
     blurb:
-      'Signup-free global connection — anonymous letters across borders, kindness between strangers, and cross-cultural perspectives. No feeds, likes, or mandatory accounts.',
+      'Signup-free global connection. Anonymous letters across borders, kindness between strangers, and cross-cultural perspectives. No feeds, likes, or mandatory accounts.',
     exclusive:
-      'Exclusive A-Vickna product. Concept, UX, and engineering owned by the company — built to prove private-first social can feel human without harvesting identity.',
+      'Exclusive A-Vickna product. Concept, UX, and engineering owned by the company, built to prove private-first social can feel human without harvesting identity.',
     stack: ['Angular', 'Realtime', 'Privacy-first'],
     audience: 'People who want kindness and perspective without social-network noise.',
     accent: 'var(--vk-kindred)',
@@ -65,8 +65,8 @@ export const PRODUCTS: Product[] = [
     href: '#coming-soon',
     features: [
       'Letters Across the World (private thread + public)',
-      'A Little Kindness — request or give encouragement',
-      'Borrow My Perspective — culture & life Q&A',
+      'A Little Kindness: request or give encouragement',
+      'Borrow My Perspective: culture & life Q&A',
       'Session continuity + recovery codes (no signup)',
       'Realtime inbox · moderation · privacy by design',
     ],
@@ -87,9 +87,9 @@ export const PRODUCTS: Product[] = [
     name: 'BoreBro',
     tagline: 'Tap something dumb. Feel better.',
     blurb:
-      'A boredom desk with sixty-one games, desk tools, and chill toys for the minutes between real work — playful, fast, and local-friendly.',
+      'A boredom desk with sixty-one games, desk tools, and chill toys for the minutes between real work. Playful, fast, and local-friendly.',
     exclusive:
-      'Exclusive A-Vickna product. Designed as a reset desk for builders — every toy and tool engineered in-house for short, local-friendly sessions.',
+      'Exclusive A-Vickna product. Designed as a reset desk for builders. Every toy and tool is engineered in-house for short, local-friendly sessions.',
     stack: ['Angular', 'Local-first', 'PWA-ready'],
     audience: 'Builders who need a clean break between deep work blocks.',
     accent: 'var(--vk-borebro)',
@@ -103,7 +103,7 @@ export const PRODUCTS: Product[] = [
       'Desk tools that actually save a minute',
       'Game of the day + favorites on device',
       'Searchable catalog with short play sessions',
-      'Friendly reset energy — no account required',
+      'Friendly reset energy. No account required',
     ],
     highlights: [
       { icon: 'game', label: '61 toys & games', color: '#3a63d8' },
@@ -122,9 +122,9 @@ export const PRODUCTS: Product[] = [
     name: 'FlowPart',
     tagline: 'Project intelligence that never leaves your browser.',
     blurb:
-      'Visual project planning with Critical Path, Scenario Lab, Lifecycle Manager, and Process Intelligence — 100% IndexedDB local persistence.',
+      'Visual project planning with Critical Path, Scenario Lab, Lifecycle Manager, and Process Intelligence. 100% IndexedDB local persistence.',
     exclusive:
-      'Exclusive A-Vickna product. Project intelligence that stays on device — Critical Path, scenarios, and process views without uploading your plan to a vendor cloud.',
+      'Exclusive A-Vickna product. Project intelligence that stays on device. Critical Path, scenarios, and process views without uploading your plan to a vendor cloud.',
     stack: ['Angular', 'IndexedDB', 'Local-only'],
     audience: 'PMs and builders who need serious planning without SaaS lock-in.',
     accent: 'var(--vk-flowpart)',
@@ -157,9 +157,9 @@ export const PRODUCTS: Product[] = [
     name: 'QRPIC',
     tagline: 'Image to QR set. Reconstruct with confidence.',
     blurb:
-      'Browser-only image encoding into QR module sets with verifiable reconstruction — Binary Chunk and Image Tile modes, no uploads.',
+      'Browser-only image encoding into QR module sets with verifiable reconstruction. Binary Chunk and Image Tile modes, no uploads.',
     exclusive:
-      'Exclusive A-Vickna product. Image ↔ QR pipelines that never leave the browser — Binary Chunk and Image Tile modes with verifiable reconstruction.',
+      'Exclusive A-Vickna product. Image ↔ QR pipelines that never leave the browser. Binary Chunk and Image Tile modes with verifiable reconstruction.',
     stack: ['Angular', 'Crypto checks', 'Client-side'],
     audience: 'Anyone who needs portable image encoding without cloud upload.',
     accent: 'var(--vk-qrpic)',
@@ -169,7 +169,7 @@ export const PRODUCTS: Product[] = [
     imageMobile: 'media/products/shots/qrpic-mobile.png',
     href: '#coming-soon',
     features: [
-      'Binary Chunk mode — exact file + SHA-256',
+      'Binary Chunk mode: exact file + SHA-256',
       'Image Tile mode for visual grids',
       'ZIP / PDF / individual QR downloads',
       'Random-order decode · missing/dupe detection',
@@ -192,9 +192,9 @@ export const PRODUCTS: Product[] = [
     name: 'ToolArc',
     tagline: 'Everyday tools. Private by default.',
     blurb:
-      'Three hundred free browser tools for PDF, images, text, and developer utilities — clay workbench UI, local-first, no installs.',
+      'Three hundred free browser tools for PDF, images, text, and developer utilities. Clay workbench UI, local-first, no installs.',
     exclusive:
-      'Exclusive A-Vickna product. A 300-tool workbench with local-first defaults and clear privacy badges — company-built utility craft at scale.',
+      'Exclusive A-Vickna product. A 300-tool workbench with local-first defaults and clear privacy badges. Company-built utility craft at scale.',
     stack: ['Angular', 'Local / API badges', 'PWA'],
     audience: 'Anyone who needs everyday PDF, image, text, and developer tools without install friction.',
     accent: 'var(--vk-toolarc)',

@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
       <p class="vk-eyebrow" data-reveal>Contact</p>
       <h1 data-reveal>Write to the workshop</h1>
       <p class="vk-lede" data-reveal>
-        Product feedback or a studio brief — same energy, different subject line. Public email and
+        Product feedback or a studio brief. Same energy, different subject line. Public email and
         WhatsApp can be locked in later; placeholders below for now.
       </p>
 

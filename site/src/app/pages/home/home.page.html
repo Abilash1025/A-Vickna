@@ -10,13 +10,12 @@
       </div>
 
       <h1 class="hero__title">
-        Crafted software<br />
-        <em>built to stay yours.</em>
+        Ideas Made <em>Yours to Keep</em>
       </h1>
 
       <p class="hero__desc">
-        A-Vickna is Vickna’s independent workshop — five private-first browser products alongside
-        brand-true web &amp; robotics engineering.
+        <span class="hero__desc-lead"><span class="hero__desc-name">A-Vickna</span> is an independent venture by Abilash, </span>
+        <span class="hero__desc-rest">built around curiosity, personal vision, and the belief that technology should be crafted with purpose, not just delivered.</span>
       </p>
 
       <div class="hero__switcher">
@@ -110,8 +109,8 @@
           <p class="pl__note">
             <span class="pl__note-label">Own products</span>
             <span>
-              The chips below are A-Vickna’s company line — Kindred, BoreBro, FlowPart, QRPIC, ToolArc —
-              not client work. Full stories sit in Our Products right after this.
+              The chips below are A-Vickna’s company line: Kindred, BoreBro, FlowPart, QRPIC, and ToolArc.
+              Not client work. Full stories sit in Our Products right after this.
             </span>
           </p>
         </header>
@@ -142,7 +141,7 @@
               <u>LIVE</u>
             </div>
             <div class="pl__out-body">
-              <p class="pl__lane-note">Products appear as the code ships — jump to a case</p>
+              <p class="pl__lane-note">Products appear as the code ships. Jump to a case</p>
               <div class="pl__products">
                 @for (p of products; track p.slug; let i = $index) {
                   @if (i < visibleProductCount()) {
@@ -354,7 +353,7 @@
           <h2 class="section-intro__title">Built at night. Shipped for real.</h2>
         </div>
         <p class="section-intro__lede">
-          Desk clips from the build loop — sketch, think, code, polish, night grind, and ship.
+          Desk clips from the build loop: sketch, think, code, polish, night grind, and ship.
         </p>
       </div>
     </header>
@@ -390,7 +389,7 @@
           <h2 class="section-intro__title">{{ origin.title }}</h2>
         </div>
         <p class="section-intro__lede">
-          The almost-name that became the company seal — and why Abilash and Vickna both stay.
+          The almost-name that became the company seal, and why Abilash and Vickna both stay.
         </p>
       </div>
     </header>
@@ -507,7 +506,7 @@
             rows="5"
             [(ngModel)]="formMessage"
             required
-            placeholder="Product, client site, API, or robotics-aware build — what are we shipping?"
+            placeholder="Product, client site, API, or robotics-aware build. What are we shipping?"
           ></textarea>
         </label>
         <button class="vk-btn vk-btn--primary contact__submit" type="submit">Send on WhatsApp</button>
