@@ -7,10 +7,10 @@ import { gsap } from 'gsap';
   template: `
     <div class="loader" [class.is-done]="done" aria-hidden="true">
       <div class="loader__plate" #stamp>
-        <img src="/brand/logos/av-icon.png" width="88" height="88" alt="" />
+        <img src="brand/logos/av-icon.png" width="88" height="88" alt="" />
       </div>
       <p class="loader__name" #name>
-        <img src="/brand/logos/av-wordmark.png" alt="A-Vickna" />
+        <img src="brand/logos/av-wordmark.png" alt="A-Vickna" />
       </p>
       <p class="loader__sub" #sub>Pressing the workshop open…</p>
     </div>

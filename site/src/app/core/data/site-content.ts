@@ -29,8 +29,8 @@ export const ABOUT = {
     base: 'Negombo, Sri Lanka',
     dayJob:
       'Abilash works a day job in production engineering — and still needed something that was his. A-Vickna is that place: a small company under the name Vickna, where he builds for himself first.',
-    portrait: '/brand/logos/ra-mark.png',
-    companyMark: '/brand/logos/av-icon.png',
+    portrait: 'brand/logos/ra-mark.png',
+    companyMark: 'brand/logos/av-icon.png',
   },
   leadOpen:
     'A-Vickna is Abilash’s own small software startup — not a big agency. Opened so he could ship exclusive products and selected client systems under one seal, on his terms, from Negombo.',
@@ -155,7 +155,7 @@ export const CLIENTS = [
     detail:
       'Client engagement: full company-site delivery for a Colombo print business. Focus on brand elevation, press-room metaphor, and a path from browse → quote.',
     href: '#coming-soon',
-    image: '/media/products/nsprint/hero.png',
+    image: 'media/products/nsprint/hero.png',
     tags: ['Angular', 'GSAP', 'Three.js', 'Client'],
   },
   {
@@ -168,7 +168,7 @@ export const CLIENTS = [
     detail:
       'Client engagement: productized fitness web for trainers and members — profiles, programs, and booking under a brand-true Dubai fitness identity.',
     href: 'https://zidfit.com',
-    image: '/media/portfolio/zidfit.png',
+    image: 'media/portfolio/zidfit.png',
     tags: ['Angular', 'Client', 'Live'],
   },
   {
@@ -181,7 +181,7 @@ export const CLIENTS = [
     detail:
       'Client engagement: publishing services platform for authors — discovery through production paths, with Angular front end and Firebase backend.',
     href: 'https://scriptarthouse.com/',
-    image: '/media/portfolio/script-art-house.png',
+    image: 'media/portfolio/script-art-house.png',
     tags: ['Angular', 'Firebase', 'Live'],
   },
 ];
@@ -189,36 +189,36 @@ export const CLIENTS = [
 /** Workshop story order: plan → think → build → polish → night grind → ship */
 export const WORKSHOP_REELS = [
   {
-    src: '/media/sketch-loop.mp4',
-    poster: '/media/sketch-still.jpg',
+    src: 'media/sketch-loop.mp4',
+    poster: 'media/sketch-still.jpg',
     caption: 'Architecture before code',
     crop: 'arch' as const,
   },
   {
-    src: '/media/think-loop.mp4',
-    poster: '/media/think-still.jpg',
+    src: 'media/think-loop.mp4',
+    poster: 'media/think-still.jpg',
     caption: 'Whiteboard · think it through',
     crop: 'letterbox' as const,
   },
   {
-    src: '/media/hero-loop.mp4',
-    poster: '/media/coding-vickna-still.jpg',
+    src: 'media/hero-loop.mp4',
+    poster: 'media/coding-vickna-still.jpg',
     caption: 'Coding desk · deep focus',
   },
   {
-    src: '/media/product-ui-loop.mp4',
-    poster: '/media/product-ui-still.jpg',
+    src: 'media/product-ui-loop.mp4',
+    poster: 'media/product-ui-still.jpg',
     caption: 'Product UI · last polish',
   },
   {
-    src: '/media/coffee-loop.mp4',
-    poster: '/media/tea-still.jpg',
+    src: 'media/coffee-loop.mp4',
+    poster: 'media/tea-still.jpg',
     caption: 'Late desk · shipping mode',
     crop: 'zoom' as const,
   },
   {
-    src: '/media/deploy-loop.mp4',
-    poster: '/media/deploy-still.jpg',
+    src: 'media/deploy-loop.mp4',
+    poster: 'media/deploy-still.jpg',
     caption: 'Deploy · production live',
   },
 ];

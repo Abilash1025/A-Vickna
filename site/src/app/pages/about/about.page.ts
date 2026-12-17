@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
       </p>
 
       <figure class="portrait" data-reveal>
-        <img src="/media/hero-still.jpg" alt="Vickna at the desk with tea and a laptop" />
+        <img src="media/hero-still.jpg" alt="Vickna at the desk with tea and a laptop" />
       </figure>
 
       <article class="story" data-reveal>
