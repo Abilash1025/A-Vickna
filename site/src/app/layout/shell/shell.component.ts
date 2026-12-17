@@ -24,15 +24,32 @@ export class ShellComponent {
   private readonly injector = inject(Injector);
 
   readonly links = [
-    { href: '#about', label: 'About', id: 'about' },
-    { href: '#products', label: 'Our Products', id: 'products' },
-    { href: '#clients', label: 'Clients', id: 'clients' },
-    { href: '#workshop', label: 'Workshop', id: 'workshop' },
-    { href: '#origin', label: 'Origin', id: 'origin' },
-    { href: '#contact', label: 'Contact', id: 'contact' },
+    { href: '#about', label: 'About', id: 'about', num: '01' },
+    { href: '#products', label: 'Our Products', id: 'products', num: '02' },
+    { href: '#clients', label: 'Clients', id: 'clients', num: '03' },
+    { href: '#workshop', label: 'Workshop', id: 'workshop', num: '04' },
+    { href: '#origin', label: 'Origin', id: 'origin', num: '05' },
+    { href: '#contact', label: 'Contact', id: 'contact', num: '06' },
   ];
 
   readonly activeId = signal<string>('about');
+  readonly menuOpen = signal(false);
+
+  toggleMenu(): void {
+    this.setMenu(!this.menuOpen());
+  }
+
+  closeMenu(): void {
+    this.setMenu(false);
+  }
+
+  private setMenu(open: boolean): void {
+    if (this.menuOpen() === open) return;
+    this.menuOpen.set(open);
+    if (isPlatformBrowser(this.platformId)) {
+      this.document.body.style.overflow = open ? 'hidden' : '';
+    }
+  }
 
   constructor() {
     afterNextRender(
@@ -136,15 +153,25 @@ export class ShellComponent {
     boot();
 
     const onScroll = () => pickActive();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') this.closeMenu();
+    };
+    const onResize = () => {
+      pickActive();
+      if (window.innerWidth > 980) this.closeMenu();
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('hashchange', onScroll);
+    window.addEventListener('keydown', onKey);
 
     this.destroyRef.onDestroy(() => {
       observer?.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
       window.removeEventListener('hashchange', onScroll);
+      window.removeEventListener('keydown', onKey);
+      this.document.body.style.overflow = '';
     });
   }
 }

@@ -32,10 +32,9 @@ html {
   scroll-padding-top: calc(var(--vk-nav) + 12px);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   html {
-    /* Sticky header stacks brand + nav row on small screens (~118px). */
-    scroll-padding-top: 132px;
+    scroll-padding-top: 76px;
   }
 }
 

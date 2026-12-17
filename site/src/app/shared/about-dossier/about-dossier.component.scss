@@ -145,6 +145,30 @@
 }
 
 @media (max-width: 820px) {
+  .dossier__founder {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dossier__marks {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dossier__who {
+    flex: 0 1 auto;
+  }
+
+  .dossier__meta {
+    justify-content: center;
+  }
+
+  .dossier__copy {
+    text-align: left;
+    text-justify: auto;
+  }
+
   .dossier__twins {
     grid-template-columns: 1fr;
   }

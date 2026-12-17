@@ -20,9 +20,67 @@
         }
       </nav>
 
-      <a href="#about" class="vk-btn vk-btn--primary top__cta" data-magnetic>About me</a>
+      <div class="top__actions">
+        <a href="#about" class="vk-btn vk-btn--primary top__cta" data-magnetic>About me</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          [class.open]="menuOpen()"
+          [attr.aria-expanded]="menuOpen()"
+          [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+          aria-controls="mobNav"
+          (click)="toggleMenu()"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <div class="mob-veil" [class.on]="menuOpen()" [hidden]="!menuOpen()" (click)="closeMenu()"></div>
+  <div
+    class="mob-nav"
+    id="mobNav"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+    [class.open]="menuOpen()"
+    [attr.aria-hidden]="menuOpen() ? 'false' : 'true'"
+  >
+    <div class="mn-head">
+      <a href="#top" class="mn-brand" (click)="closeMenu()">
+        <span class="vk-mark vk-mark--sm">
+          <img src="brand/logos/av-icon.png" width="36" height="36" alt="" />
+        </span>
+        <span>A-Vickna</span>
+      </a>
+      <button type="button" class="mn-close" aria-label="Close menu" (click)="closeMenu()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mn-links" aria-label="Mobile">
+      @for (link of links; track link.href; let i = $index) {
+        <a
+          [href]="link.href"
+          [style.--i]="i"
+          [class.is-active]="activeId() === link.id"
+          [attr.aria-current]="activeId() === link.id ? 'location' : null"
+          (click)="closeMenu()"
+        >
+          <span class="mn-idx">{{ link.num }}</span>
+          <span class="mn-txt">{{ link.label }}</span>
+          <svg class="mn-arw" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      }
+    </nav>
+    <div class="mn-footer">
+      <a href="#about" class="mn-cta" (click)="closeMenu()">About me</a>
+    </div>
+  </div>
 
   <main>
     <router-outlet />
