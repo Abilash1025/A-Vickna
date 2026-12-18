@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio site-style posters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Outfit:wght@450;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #ffffff;
+      --ink: #0c1612;
+      --soft: #3d4a44;
+      --line: #e2e8e5;
+      --navy: #1b2b4a;
+      --green: #2f5d50;
+      --ember: #c45c26;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e8e4dc; font-family: Outfit, sans-serif; }
+    .board { padding: 24px; display: grid; gap: 24px; justify-content: center; }
+    .poster {
+      width: 1080px; height: 1080px; background: var(--paper); color: var(--ink);
+      position: relative; overflow: hidden; padding: 64px;
+      box-shadow: 0 18px 40px rgba(12,22,18,.12);
+    }
+    .eyebrow {
+      color: var(--green); font-size: 15px; font-weight: 700;
+      letter-spacing: .16em; text-transform: uppercase; margin: 0 0 14px;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif; font-weight: 650;
+      font-size: 72px; line-height: .95; letter-spacing: -.03em; margin: 0 0 18px;
+      max-width: 18ch;
+    }
+    h1 em { font-style: italic; color: var(--navy); }
+    .lede { margin: 0 0 36px; font-size: 26px; line-height: 1.4; color: var(--soft); max-width: 34ch; }
+    .brand {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+      font-weight: 700; letter-spacing: .14em; font-size: 18px;
+    }
+    .brand img { width: 56px; height: 56px; border-radius: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; }
+    .chip {
+      color: #fff; font-size: 18px; font-weight: 700; padding: 10px 16px;
+      border-radius: 999px; background: var(--c, var(--navy));
+    }
+    .glyphs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 12px;
+    }
+    .glyph { text-align: center; }
+    .glyph i {
+      width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center;
+      margin: 0 auto 10px; color: #fff; background: var(--c);
+      box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 40%, transparent);
+      font-style: normal; font-weight: 700; font-size: 15px; letter-spacing: .04em;
+    }
+    .glyph b { display: block; font-size: 18px; font-weight: 650; }
+    .glyph span { display: block; font-size: 15px; color: var(--soft); margin-top: 4px; }
+    .panel {
+      background: #f2f5f4; border-radius: 28px; padding: 28px 30px; margin-top: 8px;
+      border: 1px solid var(--line);
+    }
+    .panel .k { color: var(--green); font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .panel p { margin: 10px 0 0; font-size: 24px; line-height: 1.45; }
+    .quote {
+      margin: 28px 0 0; padding-left: 18px; border-left: 3px solid var(--green);
+      font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 1.25; font-weight: 560;
+    }
+    .foot {
+      position: absolute; left: 64px; right: 64px; bottom: 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; letter-spacing: .08em; font-size: 16px; color: var(--soft);
+    }
+    .marquee {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+    }
+    .marquee span {
+      border: 1.5px solid color-mix(in srgb, var(--c, var(--navy)) 55%, var(--line));
+      color: var(--c, var(--navy)); border-radius: 999px; padding: 9px 14px;
+      font-weight: 700; font-size: 17px;
+    }
+    .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+    .group {
+      border-radius: 24px; padding: 22px; background: #f7f9f8; border: 1px solid var(--line);
+    }
+    .group h3 {
+      margin: 0 0 12px; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--c);
+    }
+    html.shot, html.shot body { width: 1080px; height: 1080px; overflow: hidden; background: #fff; }
+    html.shot .board { padding: 0; }
+    html.shot .poster:not(.active) { display: none; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <article class="poster" id="about">
+      <div class="brand"><img src="../site/public/brand/logos/ra-mark.png" alt="" /><span>ABILASH</span></div>
+      <p class="eyebrow">Portfolio · About me</p>
+      <h1>Ravichandran<br /><em>Abilash</em></h1>
+      <p class="lede">Engineer · Product builder · Negombo. Also known as Vickna.</p>
+      <div class="chips">
+        <span class="chip" style="--c:#1b2b4a">Production engineering</span>
+        <span class="chip" style="--c:#2f5d50">Angular systems</span>
+        <span class="chip" style="--c:#3a63d8">Product craft</span>
+        <span class="chip" style="--c:#5a7863">Robotics-aware</span>
+      </div>
+      <div class="panel">
+        <div class="k">02 · About me</div>
+        <p>I take client work when I can shape the standard: brand-true sites, APIs, and software I will put my name on.</p>
+      </div>
+      <p class="quote">“Live with your own idea.”</p>
+      <div class="foot"><span>NS Print · ZidFit · Script Art House</span><span>PORTFOLIO</span></div>
+    </article>
+
+    <article class="poster" id="skills">
+      <div class="brand"><img src="../site/public/brand/logos/ra-mark.png" alt="" /><span>ABILASH</span></div>
+      <p class="eyebrow">Portfolio · Skills</p>
+      <h1>What I<br /><em>work with</em></h1>
+      <p class="lede">The same stack language as the A-Vickna craft bar: chips, glyphs, and production delivery.</p>
+      <div class="glyphs">
+        <div class="glyph"><i style="--c:#2f5d50">FE</i><b>Front end</b><span>Angular · TS · RxJS</span></div>
+        <div class="glyph"><i style="--c:#1b2b4a">API</i><b>Backends</b><span>NestJS · Laravel</span></div>
+        <div class="glyph"><i style="--c:#3a63d8">DB</i><b>Data</b><span>Firebase · MySQL</span></div>
+        <div class="glyph"><i style="--c:#5a7863">ROS</i><b>Robotics</b><span>URScript · ROS</span></div>
+      </div>
+      <div class="groups" style="margin-top:28px">
+        <div class="group" style="--c:#2f5d50">
+          <h3>Motion & craft</h3>
+          <div class="marquee">
+            <span style="--c:#2f5d50">GSAP</span>
+            <span style="--c:#2f5d50">Three.js</span>
+            <span style="--c:#2f5d50">TypeScript</span>
+          </div>
+        </div>
+        <div class="group" style="--c:#1b2b4a">
+          <h3>Ship path</h3>
+          <div class="marquee">
+            <span style="--c:#1b2b4a">Discover</span>
+            <span style="--c:#1b2b4a">Build</span>
+            <span style="--c:#1b2b4a">Ship</span>
+            <span style="--c:#1b2b4a">Integrate</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>Ravichandran Abilash</span><span>SKILLS</span></div>
+    </article>
+  </div>
+  <script>
+    const shot = new URLSearchParams(location.search).get('shot');
+    if (shot) {
+      document.documentElement.classList.add('shot');
+      const el = document.getElementById(shot);
+      if (el) el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

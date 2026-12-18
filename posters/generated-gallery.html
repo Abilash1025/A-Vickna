@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All poster versions</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #ece7df; color: #1a1a1a; }
+    header { padding: 28px 24px 12px; max-width: 1280px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    p { margin: 0 0 8px; color: #555; max-width: 72ch; }
+    #count { font-weight: 600; color: #2f5d50; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .filters button {
+      border: 1px solid #cfc8bc; background: #fff; border-radius: 999px;
+      padding: 6px 12px; cursor: pointer; font-size: 12px;
+    }
+    .filters button.on { background: #2f5d50; color: #fff; border-color: #2f5d50; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px; padding: 16px 24px 48px; max-width: 1280px; margin: 0 auto;
+    }
+    figure { margin: 0; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    img { width: 100%; display: block; aspect-ratio: 1; object-fit: cover; background: #ddd; }
+    figcaption { padding: 8px 10px 10px; font-size: 11px; color: #555; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>All poster versions</h1>
+    <p>Every recovered and new image from <code>posters/generated/all</code>. Nothing auto-deleted. Showing <span id="count">0</span> files.</p>
+    <div class="filters" id="filters"></div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <script src="generated/all/files.js"></script>
+  <script>
+    const grid = document.getElementById("grid");
+    const count = document.getElementById("count");
+    const filters = document.getElementById("filters");
+    const files = (window.POSTER_FILES || []).filter((n) => /\.(jpg|jpeg|png)$/i.test(n));
+    const groups = [
+      ["all", "All"],
+      ["a-vickna|av-", "A-Vickna"],
+      ["portfolio|pf-", "Portfolio"],
+      ["kindout|ko-", "Kindout"],
+      ["borebro|bb-", "BoreBro"],
+      ["flowpart|fp-", "FlowPart"],
+      ["qrpic|qr-", "QRPIC"],
+      ["toolarc|ta-", "ToolArc"],
+      ["OLD|cream|coffee|download|launch|inside|steps|proof|v2", "Other / older"]
+    ];
+    let active = "all";
+    function render() {
+      grid.innerHTML = "";
+      const re = active === "all" ? null : new RegExp(active, "i");
+      const shown = files.filter((n) => !re || re.test(n));
+      count.textContent = String(shown.length);
+      shown.forEach((name) => {
+        const fig = document.createElement("figure");
+        fig.innerHTML = `<img src="generated/all/${encodeURIComponent(name)}" alt="${name}" loading="lazy" /><figcaption>${name}</figcaption>`;
+        grid.appendChild(fig);
+      });
+    }
+    groups.forEach(([key, label]) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.className = key === active ? "on" : "";
+      b.onclick = () => {
+        active = key;
+        [...filters.children].forEach((c) => c.classList.remove("on"));
+        b.classList.add("on");
+        render();
+      };
+      filters.appendChild(b);
+    });
+    render();
+  </script>
+</body>
+</html>
